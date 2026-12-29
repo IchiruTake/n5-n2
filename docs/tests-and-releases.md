@@ -62,4 +62,4 @@ A pull request shows **All tests passed** at the bottom. GitHub blocks the merge
 For the website, start **Website** by hand under *Actions*. It runs the same checks, then publishes `release/` on GitHub Pages. First set **Settings › Pages › Source** to *GitHub Actions*.
 
 > [!WARNING]
-> Before the repository, a release or the website becomes public, read [LICENSE-CONTENT.md](../LICENSE-CONTENT.md#works-of-other-people). The usefulness data allows personal study only, and the *Genki* index and the kanji selection belong to their publishers. The licence of this project does not cover them.
+> Before the repository, a release or the website becomes public, read [LICENSE-CONTENT.md](../LICENSE-CONTENT.md#works-of-other-people). The *Genki* index and the kanji selection belong to their publishers. The licence of this project does not cover them.

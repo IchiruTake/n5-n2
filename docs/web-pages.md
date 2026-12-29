@@ -4,7 +4,7 @@ Each book is **one HTML file**. A reader can download it, open it without intern
 
 ## Speed
 
-The Vocabulary page has about 173,000 elements. A browser needs several seconds to lay out all of them, so it never has to:
+The Vocabulary page has about 160,000 elements. A browser needs several seconds to lay out all of them, so it never has to:
 
 | Method | Effect |
 |---|---|

@@ -20,16 +20,7 @@ Look at one kanji in both roles: <span class="nofuri">生</span> is kun in 生�
 Hiragana after the kanji: say the Japanese word (kun). Kanji next to kanji: put the Chinese sounds together (on). The rule gives a good first guess; the word list gives the answer. So always learn a reading **inside a word**, never alone.
 ;;;
 
-**The same rule in a list of 10,000 words.** The dictionary site Kanshudo counted the readings of its 10,000 most useful words and describes four cases. The last column is the same count for this book:
-
-| Case | Try first | Kanshudo, 10,000 words | This book |
-|---|---|---|---|
-| **1. Kanji with okurigana** (hiragana in the word): 見《み》る | **kun** | about 90 % | {{=RK1}} of {{=RK1N}} words |
-| **2. Multiple kanji and no kana**: 大学《だいがく》 | **on** | about 90 % | {{=RK2}} of {{=RK2N}} words |
-| **3. Single kanji and no kana**: 国《くに》, but 本《ほん》 | **kun**, then on | about 60 % kun, 40 % on | {{=RC}} kun of {{=RCN}} words |
-| **4. Multiple kanji with kun readings or mixed on / kun readings**: 名前《なまえ》, 場所《ばしょ》 | learn the word | about 650 words | {{=RK4C}} words ({{=RK4}} of the words in case 2) |
-
-Two differences matter for you. Joined kanji are kun more often here, probably because everyday words such as 手紙《てがみ》 and 入口《いりぐち》 keep their old Japanese readings. Single kanji are kun more often here too, so at N5–N4 kun is the better first guess. Kanshudo also counts only about 70 words of 10,000 with a special reading such as 今日《きょう》, but they are very common: {{=RK6C}} of them are joined-kanji words in this book.
+**How safe is the guess for joined kanji?** In this book, {{=RK4C}} words ({{=RK4}} of the words with joined kanji) are kun only, or mix kun and on: 手紙《てがみ》, 入口《いりぐち》, 場所《ばしょ》. {{=RK6C}} more have a special reading, such as 今日《きょう》. Many of them are old words of daily life, so you meet them early. Learn them as whole words. A single kanji is usually kun at N5–N4, so kun is the better first guess there.
 
 **When the rule fails.** The first line is very safe. The other two have exceptions, and you meet several of them early:
 

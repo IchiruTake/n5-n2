@@ -95,7 +95,8 @@ python src/vocabulary/build.py
 **3. PDF**
 
 ```powershell
-# Grammar
+# Grammar (cover.py only if the cover drawing changed)
+python src/common/cover.py
 python src/grammar/web/pdf.py
 
 # Vocabulary (make_cover.py only if the number of words changed)

@@ -58,8 +58,10 @@ def sign(src, dst, owner=None):
                 w = IncrementalPdfFileWriter(f)
                 if owner: w.encrypt(owner)
                 signers.PdfSigner(meta, signer=s, timestamper=HTTPTimeStamper(u, timeout=20)).sign_pdf(w, output=o)
-            tmp.replace(dst); print('signed', dst.name, 'timestamp', u); return
-        except Exception as e: print('no timestamp from', u, repr(e)[:120])
+        except Exception as e: print('no timestamp from', u, repr(e)[:120]); continue
+        try: tmp.replace(dst)
+        except PermissionError: sys.exit(f'{dst.name} is open in another program: close it and start again')
+        print('signed', dst.name, 'timestamp', u); return
     sys.exit('no timestamp service answered; nothing was changed for ' + dst.name)
 def sums(): return ''.join(f'{hashlib.sha256(p.read_bytes()).hexdigest()}  {p.relative_to(RELEASE).as_posix()}\n' for p in sorted(RELEASE.rglob('*'), key=lambda p: p.relative_to(RELEASE).as_posix()) if p.is_file() and p not in (SUMS, SIG))
 def write_sums():

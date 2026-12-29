@@ -7,8 +7,7 @@
 | *Irodori* Starter, Elementary 1, Elementary 2 | grammar notes, word lists, lesson numbers. **Not** Pre-Intermediate, which is B1 |
 | *Genki* I and II, 3rd edition | names of the grammar points (from the public syllabus), word index, lesson numbers. No texts and no examples |
 | *Basic Kanji 320* | choice and order of the kanji |
-| KanjiVG, Kanji alive, the-kanji-map, jisho.org | stroke order, radicals, meanings, readings |
-| Kanshudo, iKnow! | how useful a word is |
+| KanjiVG, Kanji alive, KANJIDIC2 (through jisho.org and the-kanji-map) | stroke order, radicals, meanings, readings |
 
 Credits and terms: [LICENSE-CONTENT.md](../LICENSE-CONTENT.md).
 

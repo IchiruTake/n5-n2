@@ -59,13 +59,11 @@ Many words are in more than one book, so rows 1–4 overlap and add up to more t
 | 5 | More words in the kanji units that are not core words | **{{=KNEW}}** | [Unit 12](#u12), [Unit 26](#u26) |
 | | **All words and phrases** (rows 1, 3 and 5) | **{{=ALLW}}** | |
 
-The word lists of the three *Irodori* books ({{=IRO}} different entries) and the index of *Genki* ({{=GENKI}} rows) were collected, compared and sorted by topic. The meanings follow the books, and the example sentences were written for this book. Names of people and places and simple number rows were left out.
+The word lists of the three *Irodori* books ({{=IRO}} different entries) and the index of *Genki* ({{=GENKI}} rows) were collected, compared and sorted by topic. The meanings follow the books, and the example sentences were written for this book. A few short everyday sentences are also in *Irodori*. Names of people and places and simple number rows were left out.
 
 The stroke-order drawings come from [KanjiVG](https://kanjivg.tagaini.net) by Ulrich Apel, used under the licence CC BY-SA 3.0.
 
-The kanji units follow the list and the example words of *Basic Kanji 320* (Meguro Language Center, based on *Basic Kanji Book* and *Intermediate Kanji Book*). Meanings, radicals, the radical pictures and a few extra example words come from [Kanji alive](https://kanjialive.com) by Harumi Hibino Lory and Arno Bosse (CC BY 4.0; pictures simplified and resized). Newspaper ranks and reading lists come from [jisho.org](https://jisho.org), collected through [the-kanji-map](https://github.com/gabor-kovacs/the-kanji-map) by Gabor Kovacs.
-
-The usefulness ranks compare our words with two lists: the [Kanshudo usefulness ranking 2021](https://www.kanshudo.com/collections/vocab_usefulness2021) (copyright Kanshudo, used here for personal study) and [iKnow! Japanese Core 6000](https://iknow.jp/content/japanese), in the order shown on Kanshudo. Only the places of our own words are kept, not the lists. Please do not pass this data on.
+The kanji units follow the list and the example words of *Basic Kanji 320* (Meguro Language Center, based on *Basic Kanji Book* and *Intermediate Kanji Book*). Meanings, radicals, the radical pictures and a few extra example words come from [Kanji alive](https://kanjialive.com) by Harumi Hibino Lory and Arno Bosse (CC BY 4.0; pictures simplified and resized). Newspaper ranks and reading lists come from [jisho.org](https://jisho.org), collected through [the-kanji-map](https://github.com/gabor-kovacs/the-kanji-map) by Gabor Kovacs. Their source is KANJIDIC2 of the [EDRDG](https://www.edrdg.org/), used under CC BY-SA 4.0.
 
 The *Genki* pages are scanned images, so their index was read by text recognition. A few lesson numbers may be missing or wrong, and a few *Genki* words may not be marked as such. **G** without a number means that the word is in the index but its lesson could not be read. [29.5](#s29-5) shows which words *Irodori* and *Genki* share.
 
@@ -84,7 +82,7 @@ goal: Know the map — so you can start at the right place and find any word fas
 | Talking about ideas | 21 Communication · 22 Society | phone, internet, opinions, rules, news |
 | The glue | 23 Core verbs · 24 Function words · 25 Keigo and signs | the small, frequent words that appear in every topic |
 | **Kanji N4** | **26 Kanji N4** | 200 more kanji, and which words of this book you can read with them |
-| Reference | 27 Verb tables · 28 Adjective tables · 29 Lesson index · 30 Kanji stroke order · 31 Usefulness ranking | every form, your textbook lesson by lesson, how to write each kanji, and which words to learn first |
+| Reference | 27 Verb tables · 28 Adjective tables · 29 Lesson index · 30 Kanji stroke order | every form, your textbook lesson by lesson, and how to write each kanji |
 
 **Where to start.** Complete beginner: read [1.1](#s1-1) and [2.1](#s2-1), then go to Unit 3 and come back to Units 1–2 whenever a form is new to you. If you already use ます and です easily, study Units 1–2 completely first. If you have passed N5, press **N5 only** to check that you know those words, then study the {{N4}} rows.
 
@@ -109,7 +107,6 @@ Each word has one row: the word with its reading, its **type** and meaning, an e
 | G12 | *Genki* Lesson 12 |
 | **Extra** | not in the word lists of these books |
 | <span class="kc k5 nofuri">日</span> <span class="kc k4 nofuri">旅</span> <span class="kc kx nofuri">携</span> | the kanji of the word: taught in Unit 12 (N5), in Unit 26 (N4), or beyond these 320 |
-| R87 | the rank of the word by usefulness: R1 is the most useful ([Unit 31](#u31)) |
 
 :::tip The coloured part is the part that changed
 In every form strip and conjugation table, the plain part is what the form **shares with the dictionary form**, and the coloured part is what is **different**. 飲む → 飲**みます** shows you that only む was replaced. Look at the coloured part and say the rule to yourself.
@@ -130,7 +127,7 @@ goal: Remember words for years, not for one test — that depends on how you rev
 5. **Space your reviews.** Look again after 1 day, 3 days, 1 week and 1 month. A word you had to search your memory for is a word you will keep.
 6. **Make it yours.** Write one true sentence about your own life for each word that is hard to remember.
 7. **Follow your textbook.** After each *Irodori* or *Genki* lesson, open the [Lesson index](#u29) and check its core words.
-8. **Short of time? Start at the top.** [Unit 31](#u31) ranks {{=RKALL}} core words by usefulness. Its first group, ★★★, has {{=RK3}} words.
+8. **Short of time?** Press **N5 only** and learn those words first. Come back for the {{N4}} words later.
 
 **One study hour:** 10 min review of older words → 25 min new words (read, say, cover) → 15 min form practice with [Unit 27](#u27) or [Unit 28](#u28) → 10 min writing your own sentences.
 

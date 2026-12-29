@@ -286,7 +286,7 @@ def table(title, ws):
         o.append(f'<tr id="{w.id}" class="l{w.L}{" hs" if w.f else ""}"><td class="wd" data-l=""><span class="hw{" h" + str(min(len(w.w), 8)) if len(w.w) > 5 else ""}" tabindex="0" role="button">{hw}</span><span class="ro">{esc(ro)}</span></td>'
                  f'<td class="mn" data-l="Meaning">{badge(w.T)} <span class="en">{esc(w.en)}</span></td>'
                  f'<td class="xm" data-l="Example"><div class="xw"><span class="jp">{ex}</span><span class="ro">{esc(h2ro(ex))}</span><span class="en">{esc(w.ex)}</span></div></td>'
-                 f'<td class="lb" data-l="Level · book"><span class="lv n{w.L}">N{w.L}</span>{chips(w.w)}<span class="sr">{srcs(w)}</span>{f"""<span class="wi wr" title="usefulness rank">R{w.rank}</span>""" if w.rank else ""}</td></tr>')
+                 f'<td class="lb" data-l="Level · book"><span class="lv n{w.L}">N{w.L}</span>{chips(w.w)}<span class="sr">{srcs(w)}</span></td></tr>')
         if w.f: o.append(f'<tr class="cj l{w.L}"><td colspan="4" data-l=""><div class="cs">{strip(w)}</div></td></tr>')
     o.append('</tbody></table></div>')
     return ''.join(o)
@@ -414,38 +414,6 @@ def compare():
     assert '{{CMP' not in t
     return '\n' + t + '\n'
 
-# ---------------------------------------------------------------- usefulness ranking (Kanshudo level, iKnow Core 6000 place)
-USE = json.load(open(f'{ROOT}/data/usefulness.json', encoding='utf-8')); KMID = {1: 250, 2: 1000, 3: 2250, 4: 4000, 5: 7500}
-CL = lambda c: (int(c) - 1) // 1000 + 1  # iKnow place -> level C1-C6, 1,000 words each
-def usefulness():
-    """sets w.K, w.C (0 = not in the list), w.us = middle place, w.rank. A list that lacks the word counts as twice the other place."""
-    for w in WORDS:
-        w.K, w.C = USE.get(f'{w.w}|{w.k}', (0, 0)); a = KMID.get(w.K); w.rank = 0
-        w.us = (((a or 2 * w.C) * (w.C or 2 * a)) ** .5) if a or w.C else None
-    for n, w in enumerate(sorted((w for w in WORDS if w.us), key=lambda w: (w.us, w.L != '5', w.C or 9999, int(w.id[1:]))), 1): w.rank = n
-def ranking():
-    R = sorted((w for w in WORDS if w.rank), key=lambda w: w.rank); no = [w for w in WORDS if not w.rank]; cov = json.load(open(f'{ROOT}/data/coverage.json'))
-    T = [('★★★', 'middle place up to 1,000', [w for w in R if w.us <= 1000]), ('★★', '1,001–2,500', [w for w in R if 1000 < w.us <= 2500]), ('★', 'after 2,500', [w for w in R if w.us > 2500])]
-    def it(w): return f'<a class="ri l{w.L}" href="#{w.id}"><b>{w.rank or "–"}</b><span class="rw">{headword(w)}</span><span class="rm">{esc(re.split("[;,(]", w.en)[0].strip() or w.en)}</span><small>{f"K{w.K}" if w.K else ""}{f" C{CL(w.C)}" if w.C else ""}</small></a>'
-    def grid(ws): return hold('<div class="rl">' + ''.join(it(w) for w in ws) + '</div>')
-    c = lambda ws, l: sum(w.L == l for w in ws)
-    o = ['', '## <span class="num">31.</span> Which words first? The usefulness ranking {#u31}', '', '<p class="lead">Two well-known lists of the most useful Japanese words, compared with the core words of this book. Use it to decide what to learn first, and what can wait.</p>', '',
-         '### 31.1 How the ranking works {#s31-1}', '', 'goal: Know what a rank tells you, and when not to trust it.', '',
-         '| Mark | List | What it means |', '|---|---|---|',
-         '| **K1–K5** | [Kanshudo usefulness 2021](https://www.kanshudo.com/collections/vocab_usefulness2021), about 10,000 words | K1 = the 500 most useful words, K2 = the next 1,000, K3 = the next 1,500, K4 = the next 2,000, K5 = the next 5,000 |',
-         '| **C1–C6** | [iKnow! Japanese Core 6000](https://iknow.jp/content/japanese), about 6,000 words | C1 = the first 1,000 words of the course, C2 = the next 1,000, and so on; C6 = the last 930 |', '',
-         '**The rank** of a word is its place among the words of this book. It comes from the middle of its two places (the geometric mean: the middle of the level for Kanshudo, the exact place in the course for iKnow). A word that only one list has is placed a little lower.', '',
-         '| Group | Middle place | Words | of these N5 | N4 | N3 |', '|---|---|---|---|---|---|'] + [f'| **{a}** | {b} | **{len(ws)}** | {c(ws,"5")} | {c(ws,"4")} | {c(ws,"3")} |' for a, b, ws in T] + [f'| no rank | in neither list, or a set phrase | **{len(no)}** | {c(no,"5")} | {c(no,"4")} | {c(no,"3")} |', '',
-         ':::warn A low rank does not mean "skip it"', 'Both lists were made for all learners, not for the JLPT. They leave out most greetings, and they place some small words such as だけ, けど and こんな too low. So the level comes first: learn all {{N5}} words, and use the rank to choose the order inside a level.', ';;;', '',
-         '### 31.2 How much of the two lists this book covers {#s31-2}', '', 'goal: See how far these words take you.', '',
-         '| Kanshudo | Words | In this book | Share |', '|---|---|---|---|'] + [f'| K{k} | {n:,} | {h} | **{pct(h, n)}** |' for k, (h, n) in cov['K'].items()] + ['',
-         '| iKnow Core | Words | In this book | Share |', '|---|---|---|---|'] + [f'| C{k} ({(int(k)-1)*1000+1:,}–{min(int(k)*1000, 5930):,}) | {n:,} | {h} | **{pct(h, n)}** |' for k, (h, n) in cov['C'].items()] + ['',
-         'The book covers most of the first level of each list, and much less after that. This is what you want at N5–N4: the later words belong to N3 and above. Many of the missing words at the top are numbers, which are in [Unit 5](#u5) but are not counted as core words.', '']
-    for i, (a, b, ws) in enumerate(T, 3): o += [f'### 31.{i} {a} Rank {ws[0].rank:,}–{ws[-1].rank:,} {{#s31-{i}}}', ''] + grid(ws)
-    o += ['### 31.6 Words without a rank {#s31-6}', '', 'These are in neither list, or they are set phrases, which such lists do not count. Many are everyday words: compounds, signs and newer words such as スマホ.', ''] + grid(no)
-    nx = [l.rstrip('\n').split('\t') for l in open(f'{ROOT}/data/next_words.tsv', encoding='utf-8')]
-    o += ['### 31.7 Useful words to add next {#s31-7}', '', f'Both lists put these {len(nx)} words near the top (K1–K2 and C1), but they are not core words of this book. Learn them after N4, or when you meet them.', '', '| Word | Meaning | Place |', '|---|---|---|'] + [f'| {w if w == r else kfuri(w, r)} | {m} | K{k} · C{CL(c_)} |' for w, r, m, k, c_ in nx] + ['']
-    return '\n'.join(o), [len(x[2]) for x in T] + [len(no)]
 def kfuri(w, r):
     m = re.match('(.*?)([ぁ-ん]*)$', w); e = m.group(2)
     if w == '繰り返す': return '繰《く》り返《かえ》す'
@@ -583,9 +551,8 @@ def kstats():
         s = re.sub('する$', '', w.w.strip('〜')); a = kread.align(w.w, w.k)
         if w.T == 'exp' or not kread.KJ.search(s) or s in done: continue
         done.add(s); ts = {q[2] for q in a} if a else {'sp'}
-        # the four cases of the Kanshudo guide
-        if re.search('[ぁ-ん]', s): t('K1', ts == {'kun'})
-        elif re.fullmatch('[一-鿿々]{2,}', s): t('K2', ts == {'on'}); t('K4', ts in ({'kun'}, {'kun', 'on'})); t('K6', 'sp' in ts)
+        # joined kanji that do not follow the rule
+        if re.fullmatch('[一-鿿々]{2,}', s): t('K4', ts in ({'kun'}, {'kun', 'on'})); t('K6', 'sp' in ts)
         if re.fullmatch('[一-鿿]+[ぁ-ん]+[一-鿿]+[ぁ-ん]*', s) and not re.search('[をがにごの]', s): t('IN', ts == {'kun'})
         if re.fullmatch('[一-鿿々]{3,}', s): t('TRI', ts == {'on'})
         if re.fullmatch('[一-鿿々]{2,}する', w.w): t('SURU', ts == {'on'})
@@ -708,8 +675,7 @@ def build():
     json.dump(stats, open(f'{WORK}/stats.json', 'w'))
     src = src.replace('{{KANJI5}}', sec['5']).replace('{{KANJI4}}', sec['4'])
     for k, v in klists.items(): src = src.replace('{{L=%s}}' % k, '\n'.join(hold(re.sub('@@T(\\d+)@@', lambda m: esc(re.sub('《[^》]*》', '', titles[int(m[1])])), v))))
-    usefulness(); rk, rn = ranking(); stats.update(RK3=rn[0], RK2_=rn[1], RK1_=rn[2], RK0=rn[3], RKALL=sum(rn[:3]))
-    src += mast + index() + compare() + kanji_unit() + rk
+    src += mast + index() + compare() + kanji_unit()
     src = src.replace('{{STUDYPLAN}}', plan)
     for k, v in stats.items(): src = src.replace('{{=%s}}' % k, f'{v:,}' if isinstance(v, int) else v)
     # protect raw html blocks from markdown
@@ -820,12 +786,12 @@ def build():
     # word index for flashcards / spreadsheets
     import csv
     with open(f'{ROOT}/Word list.csv', 'w', encoding='utf-8-sig', newline='') as f:
-        c = csv.writer(f); c.writerow(['No.','Word','Reading','Type','Level (estimate)','Meaning','Example','Example (English)','Unit','Irodori Starter','Irodori Elementary 1','Irodori Elementary 2','Genki (0 = greetings)','ます','ない','て','た','can','Kanji N5','Kanji N4','Kanji beyond the 320','Hardest kanji level','Reading type of each kanji','Usefulness rank in this book','Kanshudo level (1 = top 500)','iKnow Core 6000 level (1 = first 1,000)'])
+        c = csv.writer(f); c.writerow(['No.','Word','Reading','Type','Level (estimate)','Meaning','Example','Example (English)','Unit','Irodori Starter','Irodori Elementary 1','Irodori Elementary 2','Genki (0 = greetings)','ます','ない','て','た','can','Kanji N5','Kanji N4','Kanji beyond the 320','Hardest kanji level','Reading type of each kanji'])
         for w in WORDS:
             ty = {'1':'Godan','2':'Ichidan','3':'Irregular'}.get(w.T[0]) or {'i':'い-adjective','na':'な-adjective'}.get(w.T) or TYPES[w.T]
             fm = [''.join((w.f[n][0], w.f[n][2])) if isv(w.T) and w.f[n] else '' for n in ('ます','ない','て','た','can')]
             kj = {l: ''.join(x for x in kjs(w.w) if KL.get(x, 'x') == l) for l in '54x'}
-            c.writerow([w.id[1:], w.w, w.k, ty, 'N'+w.L, w.en, re.sub('《[^》]*》| ', '', w.jp), w.ex, w.unit] + [' '.join('?' if x == NOL else str(x) for x in w.src.get(b, [])) for b in ('S','E1','E2','G')] + fm + [kj['5'], kj['4'], kj['x'], {'': 'kana only', '5': 'N5', '4': 'N4', 'x': 'beyond'}[klevel(w.w)], ' '.join(f'{a}:{b}' for a, b in kinds(w.w, w.k)), w.rank or '', w.K or '', CL(w.C) if w.C else ''])
+            c.writerow([w.id[1:], w.w, w.k, ty, 'N'+w.L, w.en, re.sub('《[^》]*》| ', '', w.jp), w.ex, w.unit] + [' '.join('?' if x == NOL else str(x) for x in w.src.get(b, [])) for b in ('S','E1','E2','G')] + fm + [kj['5'], kj['4'], kj['x'], {'': 'kana only', '5': 'N5', '4': 'N4', 'x': 'beyond'}[klevel(w.w)], ' '.join(f'{a}:{b}' for a, b in kinds(w.w, w.k))])
     with open(f'{ROOT}/Kanji list.csv', 'w', encoding='utf-8-sig', newline='') as f:
         c = csv.writer(f); c.writerow(['No.','Kanji','Level (Basic Kanji)','JLPT level on jisho.org','Meaning','Strokes','Newspaper frequency rank','On','Kun','Other on','Other kun','Radical','Radical name','Radical meaning','Words with the kun reading','Words with the on reading','Words with a special reading'])
         for k in KAN:

@@ -37,7 +37,8 @@ Read this file first. The rules come from the owner of the project, who is also 
 - The pages use Google Fonts first, then `release/html/fonts/`. `fonts.py` makes these spare files (only the characters of the books) from Google Fonts, or from `assets/font/` if the pull fails. Run it when the books have new characters.
 
 ### Licences
-- Programs: Apache 2.0. Our own parts of the books: CC BY-NC-ND 4.0. Fonts: OFL 1.1. Works of others: their own terms. Add every new source to `LICENSE-CONTENT.md` too.
+- Programs: Apache 2.0. Our own parts of the books: CC BY-NC-ND 4.0. Fonts: OFL 1.1. Works of others: their own terms. Add every new source to `LICENSE-CONTENT.md` too, in the right group: open, free with conditions, or all rights reserved. Our licence never covers works of others.
+- Nobody may sell the books or make money with them by any means. The terms are in `LICENSE-CONTENT.md`; `notes.py`, the start page and the README repeat them in short.
 
 ### Icons
 - `src/common/make_icons.py` draws the icons of both volumes: a closed book with a bookmark; 文 on brown for Grammar, 語 on teal for Vocabulary (言 at 16 px). `page.html` holds the favicon lines (`assets/icon/head-grammar.html`) and the icon in the hero; `web/pdf.py` prints it in the footer. The icons are in `assets/icon/`.
@@ -116,7 +117,8 @@ Read this file first. The rules come from the owner of the project, who is also 
 - Search (`#q`): kanji, hiragana, katakana, romaji, English and section numbers. It reads the page itself on first use.
 - Examples (`.exs`) stand in two columns with one line on the left of the group and none between the columns, on the web page (one column on phones) and in the PDF.
 - `web/pdf.py` takes the covers from `assets/cover/grammar/covers.pdf` (first page = front, last page = back).
-- The cover says **108 sections** (`s0-1` to `s20-5`). If sections are added or removed, change the number in `assets/cover/grammar/` (`covers.pdf`, `cover.pdf/png/jpg`, `template/Cover PNG exporter.html`) and in `content/00_intro.md`.
+- The front covers of both books carry the line UNOFFICIAL STUDY BOOK. Keep it. Both are drawn from `assets/cover/grammar/original/irodori-n5-n4-cover-A4.svg`: after a change run `src/common/cover.py` (Grammar) and `src/vocabulary/make_cover.py`.
+- The cover says **108 sections** (`s0-1` to `s20-5`). If sections are added or removed, change the number in `assets/cover/grammar/` (`original/irodori-n5-n4-cover-A4.svg`, then run `src/common/cover.py`; also `template/Cover PNG exporter.html`) and in `content/00_intro.md`.
 
 ## Vocabulary book
 
@@ -139,7 +141,7 @@ The Grammar rules for Japanese text apply here too: furigana, romaji and English
 - Clicking a headword or a kanji opens the zoom window (`#zm` in `template.html`); Unit 30 prints the same data. Strokes: `data/strokes.json`, made by `python strokes.py` (downloads missing characters; with the archive as argument it rebuilds all) from KanjiVG (Ulrich Apel, CC BY-SA 3.0; keep the credit in 0.3). Run it again when the build reports "no stroke order".
 
 ### Speed and search
-- The page has about 173,000 elements, so everything after a heading is wrapped in `.cv` (`content-visibility: auto`): only the part near the screen is laid out. Placeholder heights are in `src/vocabulary/sizes.json`. After content or layout changes run `python sizes.py`, then `python build.py` again.
+- The page has about 160,000 elements, so everything after a heading is wrapped in `.cv` (`content-visibility: auto`): only the part near the screen is laid out. Placeholder heights are in `src/vocabulary/sizes.json`. After content or layout changes run `python sizes.py`, then `python build.py` again.
 - Animate only `transform` and `opacity` of HTML elements or whole SVG layers, never shapes inside the hero SVG (that repainted the hero on every frame). Do not walk all words in script at page load; read the JSON blocks `#vd` (search data) and `#kd` (strokes) on first use.
 - Search (`#q`): kanji, hiragana, katakana, romaji (any common spelling), English and conjugated forms. The data comes from `FIND` in `build.py`.
 - Text width: `main` keeps half of the side space a 1060 px column would leave.
@@ -152,8 +154,8 @@ The Grammar rules for Japanese text apply here too: furigana, romaji and English
 - Every word row shows its kanji as chips (`chips()`: teal = Unit 12, brown = Unit 26, outline = beyond the 320) ; the number of the word (order in the book) is only in `Word list.csv`, not in the table (the owner does not want it there). Same data in `Word list.csv`; the kanji list is `Kanji list.csv`.
 - 12.1 also holds the extra rules (hiragana between kanji, sound shape, last kanji, shared sound part, small っ, h→p, rendaku). Their percentages come from `kstats()`.
 - In print, 12.3 and 26.2 (the first kanji sets) start on a new page.
-- Usefulness ranking (Unit 31, `R87` in each word row, three CSV columns): `data/usefulness.json` has [Kanshudo 2021 level 1–5, iKnow Core 6000 place] for our own words only (0 = not in the list); `usefulness()` in `build.py` calculates the rank from the exact iKnow place, but the book and the CSV show only its level C1–C6 (`CL()`, 1,000 words each). `coverage.json` = [in book, in list] per level; `next_words.tsv` = 31.7. A new core word without an entry gets no rank: look it up on Kanshudo and add it. The order inside a Kanshudo level is not a ranking, so only the level is used. Kanshudo's terms allow its data for personal study only: do not add the full lists and do not publish.
-- The four Kanshudo cases in 12.1 are quoted from its guide How to read kanji; our column comes from `kstats()` (K1–K4).
+- No usefulness ranks or other data from sites that allow personal study only (Kanshudo, iKnow!): not in the books, the CSV files or `data/`.
+- The counts of joined kanji that break the reading rule (12.1) come from `kstats()` (`K4`, `K6`).
 - Keep the credits in foreword 0.3.
 
 ### Space on the page

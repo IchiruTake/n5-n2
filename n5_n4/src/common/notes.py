@@ -6,13 +6,13 @@ def table(head, rows):
 A = lambda u, t: f'<a href="{u}">{t}</a>'
 CHECK = {
  'V': [('Readings in small letters (furigana) and romaji', 'made by a program', 'a wrong reading of a kanji that has several'),
-       ('Meanings and example sentences', 'shortened or written for this book, with AI help', 'a missing meaning, or a sentence that is correct but not the most natural'),
+       ('Meanings and example sentences', 'shortened or written for this book, with AI help; a few short everyday sentences are also in <em>Irodori</em>', 'a missing meaning, or a sentence that is correct but not the most natural'),
        ('Levels N5, N4, N3', 'estimated from common lists; there is no official list', 'another book may show another level'),
        ('Lesson numbers', '<em>Irodori</em> word lists; <em>Genki</em> pages read by text recognition', 'a missing or wrong <em>Genki</em> lesson'),
        ('Kanji readings, radicals, stroke order', 'collected from free data sets', 'small differences from your dictionary'),
-       ('Counts, percentages, study hours, usefulness ranks', 'calculated by a program', 'use them as a guide, not as exact facts')],
+       ('Counts, percentages, study hours', 'calculated by a program', 'use them as a guide, not as exact facts')],
  'G': [('Explanations', 'written for this book with AI help, and kept short', 'a rule that is simpler than real Japanese'),
-       ('Example sentences', 'written for this book with AI help', 'a sentence that is correct but not the most natural'),
+       ('Example sentences', 'written for this book with AI help; a few short everyday sentences are also in <em>Irodori</em>', 'a sentence that is correct but not the most natural'),
        ('Readings in small letters (furigana) and romaji', 'made by a program, then checked', 'a wrong reading of a kanji that has several'),
        ('Levels N5, N4, N3', 'estimated from common lists; there is no official list', 'another book may show another level'),
        ('Lesson references', '<em>Irodori</em>: the text of the lessons; <em>Genki</em>: the lesson contents that the publisher shows online, not the pages of the book', 'a missing or wrong lesson, or a small point that the contents do not name'),
@@ -25,9 +25,8 @@ THANKS = {
        ('Meguro Language Center, <em>Basic Kanji 320</em>', 'the order of the kanji and many example words'),
        (A('https://kanjivg.tagaini.net', 'KanjiVG') + ' by Ulrich Apel (CC BY-SA 3.0)', 'the stroke-order drawings'),
        (A('https://kanjialive.com', 'Kanji alive') + ' by Harumi Hibino Lory and Arno Bosse (CC BY 4.0)', 'meanings, radicals and the radical pictures'),
-       (A('https://jisho.org', 'jisho.org') + ' and ' + A('https://github.com/gabor-kovacs/the-kanji-map', 'the-kanji-map') + ' by Gabor Kovacs', 'reading lists and newspaper ranks'),
-       (A('https://www.kanshudo.com', 'Kanshudo') + ' and ' + A('https://iknow.jp', 'iKnow!'), 'the reading guide and the two usefulness lists'),
-       (A('https://www.tofugu.com', 'Tofugu') + ', the WaniKani community and Wikipedia', 'clear explanations of kun and on readings'),
+       (A('https://jisho.org', 'jisho.org') + ' and ' + A('https://github.com/gabor-kovacs/the-kanji-map', 'the-kanji-map') + ' by Gabor Kovacs, with the dictionary files of the ' + A('https://www.edrdg.org/', 'EDRDG') + ' (CC BY-SA 4.0)', 'reading lists and newspaper ranks'),
+       (A('https://www.tofugu.com', 'Tofugu') + ', ' + A('https://www.kanshudo.com', 'Kanshudo') + ', the WaniKani community and Wikipedia', 'clear explanations of kun and on readings'),
        ('The makers of fugashi, UniDic and cutlet', 'the free tools behind the furigana and the romaji'), FONT],
  'G': [IRO,
        ('<em>Genki</em>, by Eri Banno, Yoko Ikeda, Yutaka Ohno, Chikako Shinagawa and Kyoko Tokashiki (The Japan Times Publishing)', 'the second lesson index, and points that were missing here'),
@@ -47,19 +46,19 @@ REFS = {'G': R_IRO + [
   f'Meguro Language Center. <em>Basic Kanji 320</em>. {W}{u("www.mlcjapanese.co.jp/basic_kanji_320.html")}.',
   f'Apel, U. <em>KanjiVG</em> [Data set]. {W}{u("kanjivg.tagaini.net")}. Licence: CC BY-SA 3.0.',
   f'Lory, H. H., &amp; Bosse, A. <em>Kanji alive</em> [Data set]. {W}{u("kanjialive.com")}. Licence: CC BY 4.0. Pictures simplified and resized.',
+  f'Electronic Dictionary Research and Development Group. <em>KANJIDIC2</em> and <em>JMdict</em> [Data sets, read through jisho.org]. {W}{u("www.edrdg.org")}. Licence: CC BY-SA 4.0. Selected.',
+  f'Waller, J. <em>JLPT Resources</em> [Data set, read through jisho.org]. {W}{u("www.tanos.co.uk/jlpt")}.',
   f'Kovacs, G. <em>the-kanji-map</em> [Data set, with data from jisho.org]. {W}{u("github.com/gabor-kovacs/the-kanji-map")}.',
   f'Kanshudo. <em>How to read kanji</em>. {W}{u("www.kanshudo.com/howto/how-to-read-kanji")}. © Kanshudo.',
-  f'Kanshudo. (2021). <em>Vocab by usefulness</em>. {W}{u("www.kanshudo.com/collections/vocab_usefulness2021")}. © Kanshudo.',
-  f'DMM.com. <em>iKnow! Japanese Core 6000</em>. {W}{u("iknow.jp/content/japanese")}. © DMM. Order as shown on {u("www.kanshudo.com/collections/iknow")}.',
   f'Tofugu. <em>Onyomi and kunyomi</em>. {W}{u("www.tofugu.com/japanese/onyomi-kunyomi")}.',
   f'Wikipedia. <em>On\'yomi</em>, <em>Kun\'yomi</em> and <em>Rendaku</em>. {W}{u("en.wikipedia.org")}.',
   f'WaniKani Community. <em>Sokuon (っ) rules</em>, and other threads on reading patterns. {W}{u("community.wanikani.com")}.',
   f'McCann, P. <em>fugashi</em> and <em>cutlet</em> [Computer software]. {W}{u("github.com/polm")}. Used with the dictionary <em>UniDic</em>, National Institute for Japanese Language and Linguistics.']}
-LICENCE = '<strong>Licence.</strong> The parts of this book that are our own are under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: you may read, print and share the book for free, unchanged and with the names of the authors. You may not sell it or publish a changed version. The works of others in it keep their own terms. '
+LICENCE = '<strong>Licence.</strong> The parts of this book that are our own are under <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/">CC BY-NC-ND 4.0</a>: you may read, print and share the book for free, unchanged and with the names of the authors. <strong>Nobody may sell it or make money with it by any means</strong>: not as a file, print or app, not behind a payment or subscription, not with advertising and not in a paid product. Nobody may publish a changed version. <strong>The works of others in it are excluded from this licence.</strong> They keep their own terms, and we cannot give you rights to them. All terms: ' + A('https://github.com/IchiruTake/n5-n2/blob/main/LICENSE-CONTENT.md', 'Licences and terms') + '. '
 FREE = {'G': LICENCE + '<strong>If you share it.</strong> <em>Irodori</em> allows teaching materials made from it when they are <strong>free</strong> and <strong>name the source</strong>. So never sell this book, and keep the references on the last page with it. <em>Genki</em> is a sold book: only its lesson numbers and the names of its grammar points are used here, and no text or example was copied from it.',
- 'V': LICENCE + '<strong>If you share it.</strong> <em>Irodori</em> allows teaching materials made from it when they are <strong>free</strong> and <strong>name the source</strong>. Other sources of this book are stricter: Kanshudo allows its data for personal study only, and <em>Genki</em> and <em>Basic Kanji 320</em> are sold books. So keep this book for your own study, never sell it, and ask those owners before you publish it.'}
+ 'V': LICENCE + '<strong>If you share it.</strong> <em>Irodori</em> allows teaching materials made from it when they are <strong>free</strong> and <strong>name the source</strong>. So keep the references on the last page with it. <em>Genki</em> and <em>Basic Kanji 320</em> are sold books: only their words with short meanings, their order and lesson numbers are used here, no lesson texts or pictures.'}
 NAME = {'V': 'Irodori &amp; Genki N5–N4 Vocabulary', 'G': 'Irodori N5–N4 Grammar'}
-OWN = {'V': 'The Japan Foundation, The Japan Times Publishing, the organisers of the JLPT, Kanshudo, iKnow!', 'G': 'The Japan Foundation, The Japan Times Publishing, the organisers of the JLPT'}
+OWN = {'V': 'The Japan Foundation, The Japan Times Publishing, the organisers of the JLPT', 'G': 'The Japan Foundation, The Japan Times Publishing, the organisers of the JLPT'}
 def front(b):
     other = 'the Vocabulary book' if b == 'G' else 'the Grammar book'
     return f'''<h2 id="note">Disclaimer and thank you</h2>

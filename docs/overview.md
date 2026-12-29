@@ -41,12 +41,13 @@ Both books use `src/common/`. After a change there, build and check both.
 | `site.py` | makes the start page, the 404 page and the licence page |
 | `finish.py` | makes, signs and checks the final files |
 | `make_icons.py` | draws the icons |
+| `cover.py` | draws the front cover of Grammar and gives `make_cover.py` its tools |
 
 | Step | Grammar | Vocabulary |
 |---|---|---|
 | Text → page | `build.py`, `web/fill.py`, `web/upgrade.py` | `build.py` |
 | Measure heights | `web/sizes.py` | `sizes.py` |
-| Cover | ready-made: `assets/cover/grammar/covers.pdf` | `make_cover.py` |
+| Cover | `cover.py` in `src/common/` | `make_cover.py` |
 | Page → PDF | `web/pdf.py` | `pdf.py`, `bookmarks.py` |
 | Helpers | `lessons.py` (lesson index), `shot3.py` (screenshots) | `conj.py` (verb and adjective forms), `kread.py` (reading of each kanji), `strokes.py` (stroke order), `jp.py` (furigana) |
 

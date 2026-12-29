@@ -39,7 +39,7 @@ The order goes from the frame of a sentence to the words in it, then to their fo
 
 Every section has the same parts: lesson references, goal, explanation, pattern, examples, typical mistakes. A learner who knows the layout finds the rule at once.
 
-## Vocabulary: 32 units
+## Vocabulary: 31 units
 
 The words are sorted by topic, because words that belong together are easier to remember.
 
@@ -50,7 +50,7 @@ The words are sorted by topic, because words that belong together are easier to 
 | 12 | the 120 kanji of N5 |
 | 13–25 | work, health, free time, ideas, small words, *keigo* |
 | 26 | the 200 kanji of N4 |
-| 27–31 | form tables, lesson index, stroke order, usefulness ranking |
+| 27–30 | form tables, lesson index, stroke order |
 
 Three decisions shape the book:
 

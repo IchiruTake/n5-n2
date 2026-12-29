@@ -17,7 +17,7 @@ The first two books are finished: **Grammar N5–N4** and **Vocabulary N5–N4**
 
 | Level | Grammar | Vocabulary and kanji |
 |---|---|---|
-| **N5–N4** | [Web page](release/html/Grammar%20N5-N4.html) (1.4 MB) · [PDF](release/pdf/Grammar%20N5-N4.pdf) (180 pages, 5.7 MB) | [Web page](release/html/Vocabulary%20N5-N4.html) (7.8 MB) · [PDF](release/pdf/Vocabulary%20N5-N4.pdf) (339 pages, 17 MB) |
+| **N5–N4** | [Web page](release/html/Grammar%20N5-N4.html) (1.4 MB) · [PDF](release/pdf/Grammar%20N5-N4.pdf) (180 pages, 5.6 MB) | [Web page](release/html/Vocabulary%20N5-N4.html) (7.4 MB) · [PDF](release/pdf/Vocabulary%20N5-N4.pdf) (322 pages, 16 MB) |
 | N3 | planned | planned |
 | N2 | planned | planned |
 
@@ -115,7 +115,6 @@ The words are sorted by topic, such as food, work or health. Each core word has 
 | 27–28 | Tables with all forms of the verbs and adjectives |
 | 29 | Lesson index for *Irodori* and *Genki* |
 | 30 | Stroke order of the kanji |
-| 31 | Core words ranked by usefulness |
 
 </details>
 
@@ -145,7 +144,7 @@ There is no account, no advertising and no tracking. Your settings stay in your 
 - **New to Japanese:** Grammar Unit 1. In the Vocabulary book, read sections 1.1 and 2.1, then start with Unit 3.
 - **You already use ます forms:** try the check in Grammar section 0.3. You may be able to start at Unit 8.
 - **You follow *Irodori* or *Genki*:** use the lesson index, Unit 20 in Grammar and Unit 29 in Vocabulary.
-- **You have little time:** learn the most useful words first, from Vocabulary Unit 31.
+- **You have little time:** press **N5 only** in the Vocabulary book and learn those words first.
 
 **One grammar section, about 30 minutes**
 
@@ -190,6 +189,9 @@ No, comments are blocked together with all other changes. You can print the PDF,
 
 **Can I use the books in my class?**
 Yes, if they stay free and unchanged and you name the author and the sources. See [Licence and sources](#licence-and-sources).
+
+**Can I sell the books, or use them in a paid course or app?**
+No. Nobody may make money with them by any means, also not with advertising or subscriptions. See the [terms and conditions](LICENSE-CONTENT.md#terms-and-conditions-for-the-books).
 
 **Are these official books?**
 No. They have no connection to the JLPT, the Japan Foundation or the publishers of *Genki*. They were made with the help of programs and AI and can contain mistakes. If something differs from your textbook or teacher, trust them.
@@ -290,7 +292,9 @@ Found a wrong reading, a strange example or a broken link? Open an [issue](https
 | Books, as far as they are our own work | [CC BY-NC-ND 4.0](LICENSES/CC-BY-NC-ND-4.0.txt): share them for free, unchanged and with the author's name |
 | Fonts | [SIL Open Font License 1.1](LICENSES/OFL-1.1.txt) |
 
-The books build on the work of others, who keep their own terms:
+**The books must always stay free.** Nobody may sell them or make money with them by any means. The full [terms and conditions](LICENSE-CONTENT.md#terms-and-conditions-for-the-books) are short.
+
+The books build on the work of others. Our licence does **not** cover these works; they keep their own terms:
 
 | Source | Used for |
 |---|---|
@@ -298,8 +302,7 @@ The books build on the work of others, who keep their own terms:
 | *Genki*, The Japan Times Publishing | lesson numbers, comparison |
 | *Basic Kanji 320*, Meguro Language Center | choice and order of the kanji |
 | [KanjiVG](https://kanjivg.tagaini.net) | stroke order |
-| [Kanji alive](https://kanjialive.com), [the-kanji-map](https://github.com/gabor-kovacs/the-kanji-map), [jisho.org](https://jisho.org) | meanings, radicals and readings of the kanji |
-| [Kanshudo](https://www.kanshudo.com), [iKnow!](https://iknow.jp) | usefulness of the words |
+| [Kanji alive](https://kanjialive.com), [KANJIDIC2 (EDRDG)](https://www.edrdg.org/) through [jisho.org](https://jisho.org) and [the-kanji-map](https://github.com/gabor-kovacs/the-kanji-map) | meanings, radicals and readings of the kanji |
 | [cutlet](https://github.com/polm/cutlet), [jaconv](https://github.com/ikegami-yukino/jaconv), [mojimoji](https://github.com/studio-ousia/mojimoji) | romaji; joined and made faster in [our `kanakit`](docs/romaji-tools.md) |
 
 [LICENSE-CONTENT.md](LICENSE-CONTENT.md) has the exact terms and the credit line. Thank you to everyone who made these materials.
