@@ -1,0 +1,70 @@
+# The packages for this repository, in two profiles (needs pip 25.1 or newer):
+#
+#     pip install --group dev --find-links wheel        everything: release + tests + wheel build
+#     pip install --group release --find-links wheel    only what builds, signs and publishes the books
+#
+# With uv: "uv sync" (dev) or "uv sync --only-group release".
+
+[project]
+name = "n5-n2"
+version = "1.0"
+description = "Free study books for Japanese, JLPT N5 to N2"
+readme = "README.md"
+requires-python = ">=3.13,<3.14"
+license = "Apache-2.0 AND CC-BY-NC-ND-4.0 AND OFL-1.1 AND MIT"
+
+[project.urls]
+Repository = "https://github.com/IchiruTake/n5-n2"
+
+[dependency-groups]
+# Tested with Python 3.13 on Windows. Google Chrome must be installed; "playwright install" is not needed.
+release = [
+    # build the pages: furigana, romaji, HTML
+    "Markdown==3.11.4",
+    "beautifulsoup4==4.15.0",
+    "lxml==6.2.1",
+    "fugashi==1.5.2",
+    "unidic-lite==1.0.8",
+    # our romaji tools (source: n5_n4/vendor/kanakit/), ready-made in wheel/ for Windows and Linux, 64-bit PC
+    "kanakit==1.0+n5n2",
+    # print, covers, icons
+    "playwright==1.66.1",
+    "pypdf==7.4.2",
+    "pymupdf==2.3",
+    "pillow==13.0.0",
+    "fonttools==4.69.1",
+    "brotli==1.2.1",
+    # PDF/A, signature, checksums (src/common/finish.py)
+    "pikepdf==10.20.0",
+    "pyHanko==0.38.2",
+    "cryptography==51.0.1",
+    "asn1crypto==1.5.1",
+    "certifi==2026.11.20",
+    "pyhanko-certvalidator==0.33.1",
+]
+# tests/ (docs/ is plain Markdown: it needs no package, and the tests check its links)
+test = [
+    "pytest==9.2.0",
+    "hypothesis==6.179.0",
+]
+# n5_n4/vendor/build_wheels.py. Another version can give other files.
+wheels = [
+    "Cython==3.3.2",
+    "ziglang==0.17.1",
+]
+dev = [
+    { include-group = "release" },
+    { include-group = "test" },
+    { include-group = "wheels" },
+]
+
+[tool.uv]
+package = false
+default-groups = ["dev"]
+find-links = ["wheel"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--import-mode=importlib -p no:cacheprovider"
+# readable names for the Japanese test cases (from cutlet)
+disable_test_id_escaping_and_forfeit_all_rights_to_community_support = true

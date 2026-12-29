@@ -1,0 +1,664 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg id="coverArt" viewBox="0 0 840 1188" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Irodori N5–N4 Grammar Book Romantic Anime Golden-Hour A4 Cover">
+                  <defs>
+                    <!-- 1. Procedural Washi Paper Grain -->
+                    <filter id="washiGrainCE" x="0%" y="0%" width="100%" height="100%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.68" numOctaves="4" seed="11" result="noise" />
+                      <feDiffuseLighting in="noise" lighting-color="#FFF7EA" surfaceScale="1.0" result="light">
+                        <feDistantLight azimuth="48" elevation="60" />
+                      </feDiffuseLighting>
+                      <feBlend mode="multiply" in="SourceGraphic" in2="light" />
+                    </filter>
+
+                    <!-- 2. Distressed Vermilion Hanko Ink Filter -->
+                    <filter id="inkDistress" x="-10%" y="-10%" width="120%" height="120%">
+                      <feTurbulence type="fractalNoise" baseFrequency="0.18" numOctaves="2" seed="3" result="turb" />
+                      <feDisplacementMap in="SourceGraphic" in2="turb" scale="2.1" xChannelSelector="R" yChannelSelector="G" />
+                    </filter>
+
+                    <!-- 3. Soft Atmospheric Glow & Depth-of-Field Petal Blur -->
+                    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+                      <feGaussianBlur stdDeviation="16" result="blur" />
+                      <feMerge>
+                        <feMergeNode in="blur" />
+                        <feMergeNode in="SourceGraphic" />
+                      </feMerge>
+                    </filter>
+                    <filter id="petalBokeh" x="-25%" y="-25%" width="150%" height="150%">
+                      <feGaussianBlur stdDeviation="2.6" />
+                    </filter>
+
+                    <!-- 4. Woven Linen Bookcloth Pattern (Spine) -->
+                    <pattern id="linenCloth" width="8" height="8" patternUnits="userSpaceOnUse">
+                      <rect width="8" height="8" fill="#1F1A18" />
+                      <path d="M0 0 H8 M0 4 H8" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1" />
+                      <path d="M0 0 V8 M4 0 V8" stroke="#000000" stroke-opacity="0.22" stroke-width="1" />
+                      <path d="M2 2 H3 M6 6 H7" stroke="#E2C78E" stroke-opacity="0.05" stroke-width="1" />
+                    </pattern>
+
+                    <!-- 5. Brushed Gold Foil Gradients -->
+                    <linearGradient id="goldFoilCE" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#F6E5BA" />
+                      <stop offset="32%" stop-color="#DFBC74" />
+                      <stop offset="56%" stop-color="#B18B47" />
+                      <stop offset="82%" stop-color="#F2D89A" />
+                      <stop offset="100%" stop-color="#C89F59" />
+                    </linearGradient>
+
+                    <linearGradient id="goldVertical" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#FFF5DC" />
+                      <stop offset="48%" stop-color="#F3D695" />
+                      <stop offset="100%" stop-color="#C99B50" />
+                    </linearGradient>
+
+                    <!-- 6. Spine 3D Shading -->
+                    <linearGradient id="spineShade" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#0E0B0A" stop-opacity="0.88" />
+                      <stop offset="22%" stop-color="#352B26" stop-opacity="0.35" />
+                      <stop offset="55%" stop-color="#4A3C34" stop-opacity="0.18" />
+                      <stop offset="88%" stop-color="#14100E" stop-opacity="0.72" />
+                      <stop offset="100%" stop-color="#090706" stop-opacity="0.92" />
+                    </linearGradient>
+
+                    <linearGradient id="hingeShadow" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#0F0C0A" stop-opacity="0.48" />
+                      <stop offset="35%" stop-color="#0F0C0A" stop-opacity="0.16" />
+                      <stop offset="68%" stop-color="#FFFFFF" stop-opacity="0.2" />
+                      <stop offset="100%" stop-color="#0F0C0A" stop-opacity="0" />
+                    </linearGradient>
+
+                    <!-- 7. Makoto Shinkai Golden-Hour Anime Sky -->
+                    <linearGradient id="animeSunsetSky" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#222552" />
+                      <stop offset="22%" stop-color="#4A3B7A" />
+                      <stop offset="44%" stop-color="#9A4E7E" />
+                      <stop offset="62%" stop-color="#E5787E" />
+                      <stop offset="78%" stop-color="#F9B07C" />
+                      <stop offset="92%" stop-color="#FFE0A6" />
+                      <stop offset="100%" stop-color="#FFF4D8" />
+                    </linearGradient>
+
+                    <!-- 8. Radiant Golden Sun & Crepuscular Light Rays -->
+                    <radialGradient id="sunsetSunCore" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#FFFFFF" />
+                      <stop offset="28%" stop-color="#FFF0B8" />
+                      <stop offset="56%" stop-color="#FF9E6A" stop-opacity="0.88" />
+                      <stop offset="100%" stop-color="#F26C6B" stop-opacity="0" />
+                    </radialGradient>
+
+                    <linearGradient id="sunRayGrad" x1="0" y1="1" x2="0" y2="0">
+                      <stop offset="0%" stop-color="#FFE6A8" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#FFE6A8" stop-opacity="0" />
+                    </linearGradient>
+
+                    <!-- 9. Layered Romantic Kyoto Hills -->
+                    <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#6F4C7A" />
+                      <stop offset="100%" stop-color="#4B3863" />
+                    </linearGradient>
+                    <linearGradient id="hillMid" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#4D3459" />
+                      <stop offset="100%" stop-color="#2D223D" />
+                    </linearGradient>
+
+                    <!-- 10. Shimmering Sunset River Water -->
+                    <linearGradient id="riverSunset" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#F6AE7D" />
+                      <stop offset="24%" stop-color="#C86D7E" />
+                      <stop offset="56%" stop-color="#533B6B" />
+                      <stop offset="100%" stop-color="#221D3A" />
+                    </linearGradient>
+
+                    <!-- 11. Frosted Obi Belly Band Gradient -->
+                    <linearGradient id="obiFrost" x1="0" y1="0" x2="1" y2="0">
+                      <stop offset="0%" stop-color="#1E182A" stop-opacity="0.90" />
+                      <stop offset="50%" stop-color="#2E2036" stop-opacity="0.86" />
+                      <stop offset="100%" stop-color="#1E182A" stop-opacity="0.90" />
+                    </linearGradient>
+
+                    <!-- 12. Reusable Sakura Flower & Petal -->
+                    <g id="sakuraFlower">
+                      <g fill="currentColor">
+                        <path d="M0 -2 C-5 -6, -7 -13, -2 -16 C-0.5 -14, 0.5 -14, 2 -16 C7 -13, 5 -6, 0 -2 Z" />
+                        <path d="M0 -2 C-5 -6, -7 -13, -2 -16 C-0.5 -14, 0.5 -14, 2 -16 C7 -13, 5 -6, 0 -2 Z" transform="rotate(72)" />
+                        <path d="M0 -2 C-5 -6, -7 -13, -2 -16 C-0.5 -14, 0.5 -14, 2 -16 C7 -13, 5 -6, 0 -2 Z" transform="rotate(144)" />
+                        <path d="M0 -2 C-5 -6, -7 -13, -2 -16 C-0.5 -14, 0.5 -14, 2 -16 C7 -13, 5 -6, 0 -2 Z" transform="rotate(216)" />
+                        <path d="M0 -2 C-5 -6, -7 -13, -2 -16 C-0.5 -14, 0.5 -14, 2 -16 C7 -13, 5 -6, 0 -2 Z" transform="rotate(288)" />
+                      </g>
+                      <circle cx="0" cy="0" r="2.7" fill="#FFE09E" />
+                    </g>
+
+                    <!-- Red-Crowned Japanese Crane (Tsuru) -->
+                    <g id="redCrownedCrane">
+                      <!-- Outstretched white wings with crisp black trailing wingtips -->
+                      <g class="anim-crane-flap">
+                        <path d="M-2 0 C-18 -20, -40 -26, -58 -16 C-42 -8, -24 -2, -6 4 Z" fill="#FFFDF8" />
+                        <path d="M-58 -16 C-48 -14, -38 -11, -30 -8 C-38 -5, -48 -4, -58 -16 Z" fill="#1F1C26" />
+                        <path d="M2 0 C18 -18, 42 -24, 62 -12 C44 -5, 24 0, 6 6 Z" fill="#FFFDF8" />
+                        <path d="M62 -12 C52 -10, 42 -7, 34 -4 C42 -1, 52 0, 62 -12 Z" fill="#1F1C26" />
+                      </g>
+                      <!-- Graceful slender body & neck -->
+                      <path d="M-12 4 C0 2, 16 1, 28 -2 C32 -3, 35 -2, 37 -1 L42 0 L36 2 C30 5, 16 9, 0 10 C-10 10, -18 9, -24 12 L-16 6 Z" fill="#FFFDF8" />
+                      <!-- Black neck accent & Vermilion crown -->
+                      <circle cx="33" cy="-1.5" r="2.2" fill="#D9382E" />
+                      <path d="M24 0 L31 -1 L31 2 L24 3 Z" fill="#1F1C26" />
+                    </g>
+
+                    <!-- Reusable Sakura Petal Shape -->
+                    <path id="sakuraPetal" d="M0 -7 C4 -4, 6 2, 0 7 C-6 2, -4 -4, 0 -7 Z" />
+
+                    <!-- Full-Bleed Art Clip Area -->
+                    <clipPath id="coverArtClip">
+                      <rect x="78" y="0" width="762" height="1188" />
+                    </clipPath>
+                  </defs>
+
+                  <!-- =======================================================
+                       LAYER 1: ROMANTIC GOLDEN-HOUR ANIME SKY & CLOUDS
+                       ======================================================= -->
+                  <g clip-path="url(#coverArtClip)">
+                    <!-- Sunset Sky -->
+                    <rect x="78" y="0" width="762" height="740" fill="url(#animeSunsetSky)" />
+
+                    <!-- Soft Twilight Stars emerging at the very top -->
+                    <g fill="#FFF5E1">
+                      <circle cx="164" cy="64" r="1.5" opacity="0.82" />
+                      <circle cx="256" cy="42" r="1.2" opacity="0.65" />
+                      <circle cx="362" cy="86" r="1.6" opacity="0.72" />
+                      <circle cx="486" cy="54" r="1.1" opacity="0.62" />
+                      <circle cx="614" cy="72" r="1.5" opacity="0.78" />
+                      <circle cx="728" cy="48" r="1.3" opacity="0.68" />
+                      <circle cx="786" cy="116" r="1.2" opacity="0.54" />
+                    </g>
+
+                    <!-- Radiant Low Sun & Crepuscular Light Rays -->
+                    <g transform="translate(462, 650)">
+                      <polygon points="-24,0 -220,-620 -110,-620" fill="url(#sunRayGrad)" />
+                      <polygon points="0,0 -60,-650 75,-650" fill="url(#sunRayGrad)" />
+                      <polygon points="24,0 140,-610 260,-590" fill="url(#sunRayGrad)" />
+                      <circle r="210" fill="url(#sunsetSunCore)" filter="url(#softGlow)" opacity="0.92" />
+                      <circle r="54" fill="#FFFDF2" opacity="0.95" />
+                    </g>
+
+                    <!-- Painterly Billowing Cumulus Clouds (Warm Rim-Highlights) -->
+                    <g opacity="0.92">
+                      <!-- Left distant cloud bank -->
+                      <path d="M90 548 Q128 494 188 514 Q236 456 306 492 Q358 476 392 528 L392 560 L90 560 Z" fill="#F29F9B" />
+                      <path d="M108 548 Q138 508 188 524 Q236 472 302 504 Q346 492 374 532 L374 548 Z" fill="#FFD3A8" />
+                      <!-- Right towering anime cumulus -->
+                      <path d="M510 548 Q548 486 606 502 Q652 414 734 452 Q790 434 840 492 L840 572 L510 572 Z" fill="#E88E97" />
+                      <path d="M528 548 Q562 496 614 510 Q660 432 730 468 Q782 454 830 502 L830 548 Z" fill="#FFE1B2" />
+                      <!-- High golden cirrus wisps -->
+                      <path d="M140 374 Q260 356 390 384 Q300 378 140 374 Z" fill="#FFD5B4" opacity="0.6" />
+                      <path d="M470 326 Q620 298 790 338 Q650 324 470 326 Z" fill="#FFC0AD" opacity="0.55" />
+                    </g>
+
+                    <!-- Graceful Red-Crowned Japanese Cranes (Tsuru) gliding diagonally -->
+                    <g opacity="0.96">
+                      <use href="#redCrownedCrane" transform="translate(250, 452) scale(0.92) rotate(-14)" />
+                      <use href="#redCrownedCrane" transform="translate(338, 410) scale(0.76) rotate(-10)" />
+                      <use href="#redCrownedCrane" transform="translate(420, 382) scale(0.62) rotate(-8)" />
+                      <use href="#redCrownedCrane" transform="translate(652, 432) scale(0.84) rotate(12) scale(-1, 1)" />
+                      <use href="#redCrownedCrane" transform="translate(590, 392) scale(0.64) rotate(9) scale(-1, 1)" />
+                    </g>
+
+                    <!-- Distant Mount Fuji Silhouette with Golden-Rose Snow Cap -->
+                    <g opacity="0.62">
+                      <path d="M318 632 L428 492 Q456 462 484 492 L608 632 Z" fill="#6F4C7A" />
+                      <path d="M402 524 L428 492 Q443 508 456 496 Q469 510 484 492 L512 524 Q492 516 476 528 Q456 516 438 530 Q420 518 402 524 Z" fill="#FFE7D2" opacity="0.82" />
+                    </g>
+
+                    <!-- Layered Distant Kyoto Hills -->
+                    <path d="M78 672 Q196 576 346 628 T632 598 T840 622 L840 732 L78 732 Z" fill="url(#hillFar)" />
+                    <path d="M78 708 Q166 638 294 676 T558 648 T756 664 T840 648 L840 732 L78 732 Z" fill="url(#hillMid)" />
+
+                    <!-- LAYER 2A: TEMPLE (寺) ON THE HILLSIDE -->
+                    <g transform="translate(106, 526)" opacity="0.94">
+                      <!-- Pine / Sakura Framing -->
+                      <ellipse cx="18" cy="108" rx="28" ry="18" fill="#2A2238" />
+                      <ellipse cx="152" cy="110" rx="30" ry="18" fill="#2A2238" />
+                      <!-- Stone Courtyard & Lanterns -->
+                      <rect x="28" y="106" width="118" height="22" rx="3" fill="#241C30" />
+                      <circle cx="42" cy="96" r="4" fill="#FFDF9A" />
+                      <circle cx="132" cy="96" r="4" fill="#FFDF9A" />
+                      <!-- Main Temple Hall -->
+                      <rect x="46" y="64" width="82" height="42" fill="#2E2034" />
+                      <rect x="58" y="76" width="16" height="22" fill="#FFD996" opacity="0.72" />
+                      <rect x="96" y="76" width="16" height="22" fill="#FFD996" opacity="0.72" />
+                      <!-- Curved Tiered Roofs -->
+                      <path d="M22 66 Q87 44 152 66 L140 72 Q87 56 34 72 Z" fill="#1D1626" />
+                      <path d="M36 42 Q87 22 138 42 L128 48 Q87 34 46 48 Z" fill="#1D1626" />
+                      <!-- Pagoda Spire beside Temple -->
+                      <rect x="158" y="28" width="18" height="78" fill="#281D30" />
+                      <path d="M144 82 Q167 72 190 82 Z" fill="#1D1626" />
+                      <path d="M148 58 Q167 48 186 58 Z" fill="#1D1626" />
+                      <path d="M152 34 Q167 24 182 34 Z" fill="#1D1626" />
+                      <line x1="167" y1="2" x2="167" y2="28" stroke="#F2D89A" stroke-width="2" />
+                    </g>
+
+                    <!-- LAYER 2B: HOMES & HOUSES (家 / 住宅) -->
+                    <g transform="translate(566, 568)" opacity="0.95">
+                      <!-- House 1 (Machiya) -->
+                      <rect x="14" y="54" width="76" height="58" fill="#2B2136" />
+                      <polygon points="6,56 52,24 98,56" fill="#1B1526" />
+                      <rect x="26" y="68" width="16" height="16" rx="2" fill="#FFE3A3" opacity="0.82" />
+                      <rect x="58" y="68" width="16" height="16" rx="2" fill="#FFE3A3" opacity="0.65" />
+                      <!-- House 2 (Multi-story with Balcony & Antenna) -->
+                      <rect x="102" y="34" width="92" height="78" fill="#32263D" />
+                      <polygon points="94,36 148,8 202,36" fill="#1B1526" />
+                      <line x1="176" y1="18" x2="176" y2="-16" stroke="#241C30" stroke-width="2" />
+                      <rect x="114" y="48" width="18" height="16" rx="2" fill="#FFE3A3" opacity="0.88" />
+                      <rect x="142" y="48" width="18" height="16" rx="2" fill="#FFE3A3" opacity="0.72" />
+                      <rect x="114" y="76" width="66" height="18" rx="2" fill="#FFE3A3" opacity="0.52" />
+                      <!-- House 3 (Cozy Corner House) -->
+                      <rect x="204" y="62" width="62" height="50" fill="#251D30" />
+                      <polygon points="198,64 235,40 272,64" fill="#1B1526" />
+                      <rect x="218" y="76" width="14" height="14" rx="2" fill="#FFE3A3" opacity="0.8" />
+                    </g>
+
+                    <!-- Tiny Cozy Hillside Town Lights Silhouette -->
+                    <g fill="#FFE29E" opacity="0.72">
+                      <rect x="132" y="688" width="4" height="5" rx="0.5" />
+                      <rect x="148" y="684" width="3" height="4" rx="0.5" />
+                      <rect x="206" y="694" width="4" height="4" rx="0.5" />
+                      <rect x="594" y="676" width="4" height="5" rx="0.5" />
+                      <rect x="614" y="672" width="3" height="4" rx="0.5" />
+                      <rect x="676" y="678" width="4" height="5" rx="0.5" />
+                      <rect x="744" y="670" width="4" height="5" rx="0.5" />
+                    </g>
+
+                    <!-- =======================================================
+                         LAYER 2: ELEVATED RAILWAY BRIDGE & ENODEN-STYLE TRAIN
+                         ======================================================= -->
+                    <g>
+                      <!-- Steel Truss Bridge Deck -->
+                      <rect x="78" y="672" width="762" height="10" fill="#2A2034" />
+                      <rect x="78" y="682" width="762" height="4" fill="#1B1424" />
+                      <!-- Bridge Pillars -->
+                      <rect x="176" y="686" width="14" height="86" fill="#241B30" />
+                      <rect x="352" y="686" width="14" height="86" fill="#241B30" />
+                      <rect x="546" y="686" width="14" height="86" fill="#241B30" />
+                      <rect x="728" y="686" width="14" height="86" fill="#241B30" />
+                      <!-- Catenary Overhead Wire Poles & Gentle Sagging Lines -->
+                      <g stroke="#241B30" stroke-width="2.4">
+                        <line x1="210" y1="672" x2="210" y2="602" />
+                        <line x1="202" y1="610" x2="226" y2="610" />
+                        <line x1="696" y1="672" x2="696" y2="602" />
+                        <line x1="680" y1="610" x2="704" y2="610" />
+                      </g>
+                      <path d="M78 622 Q144 634 210 614 Q453 636 696 614 Q768 632 840 618" fill="none" stroke="#241B30" stroke-width="1" opacity="0.65" />
+
+                      <!-- Two-Car Enoden-Style Retro Commuter Train with Warm Amber Windows -->
+                      <g transform="translate(278, 634)">
+                        <!-- Car 1 -->
+                        <rect x="0" y="0" width="114" height="36" rx="5" fill="#2E5B4C" stroke="#1B1424" stroke-width="1.2" />
+                        <rect x="0" y="16" width="114" height="9" fill="#F2E4C6" />
+                        <rect x="8" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="30" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="52" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="74" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="96" y="7" width="12" height="12" rx="2" fill="#FFE8A3" />
+                        <!-- Connector -->
+                        <rect x="114" y="8" width="8" height="22" fill="#1E1826" />
+                        <!-- Car 2 -->
+                        <rect x="122" y="0" width="114" height="36" rx="5" fill="#2E5B4C" stroke="#1B1424" stroke-width="1.2" />
+                        <rect x="122" y="16" width="114" height="9" fill="#F2E4C6" />
+                        <rect x="128" y="7" width="12" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="146" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="168" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="190" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <rect x="212" y="7" width="16" height="12" rx="2" fill="#FFE8A3" />
+                        <!-- Pantograph -->
+                        <path d="M174 0 L182 -14 L190 0" fill="none" stroke="#1B1424" stroke-width="1.5" />
+                        <line x1="176" y1="-14" x2="188" y2="-14" stroke="#1B1424" stroke-width="1.8" />
+                        <!-- Headlight Beam -->
+                        <polygon points="236,24 316,12 316,38" fill="#FFF2BA" opacity="0.22" />
+                      </g>
+                    </g>
+
+                    <!-- =======================================================
+                         LAYER 3: SHIMMERING RIVERSIDE, LANTERNS & ANIME COUPLE
+                         ======================================================= -->
+                    <rect x="78" y="732" width="762" height="236" fill="url(#riverSunset)" />
+
+                    <!-- Glittering Golden Sun Reflection Path on Rippling Water -->
+                    <g fill="#FFF1BD">
+                      <rect x="424" y="744" width="76" height="3.5" rx="1.5" opacity="0.86" />
+                      <rect x="404" y="758" width="116" height="4" rx="2" opacity="0.76" />
+                      <rect x="430" y="776" width="64" height="3" rx="1.5" opacity="0.65" />
+                      <rect x="388" y="794" width="146" height="3.5" rx="1.5" opacity="0.54" />
+                      <rect x="416" y="818" width="92" height="3" rx="1.5" opacity="0.46" />
+                      <rect x="368" y="844" width="188" height="3" rx="1.5" opacity="0.34" />
+                      <rect x="408" y="874" width="108" height="2.5" rx="1.2" opacity="0.26" />
+                    </g>
+
+                    <!-- Foreground Stone Riverside Promenade & Railing -->
+                    <path d="M78 864 Q360 852 840 872 L840 976 L78 976 Z" fill="#1F1929" />
+                    <path d="M78 854 Q360 842 840 862" fill="none" stroke="#EAB89B" stroke-width="2" opacity="0.55" />
+
+                    <!-- LAYER 3A: COVERED MARKET (商店街 / SHOTENGAI) -->
+                    <g transform="translate(92, 738)">
+                      <!-- Arcade Roof Canopy -->
+                      <path d="M0 24 Q142 10 284 26 L284 42 Q142 28 0 42 Z" fill="#2B1C28" />
+                      <line x1="0" y1="24" x2="284" y2="26" stroke="#DFBC74" stroke-width="2" />
+                      <!-- Glowing Chochin Lanterns -->
+                      <g class="anim-lantern-glow">
+                        <ellipse cx="32" cy="48" rx="7" ry="10" fill="#FF9E6A" />
+                        <ellipse cx="78" cy="46" rx="7" ry="10" fill="#FFD17A" />
+                        <ellipse cx="124" cy="45" rx="7" ry="10" fill="#FF9E6A" />
+                        <ellipse cx="170" cy="46" rx="7" ry="10" fill="#FFD17A" />
+                        <ellipse cx="216" cy="47" rx="7" ry="10" fill="#FF9E6A" />
+                        <ellipse cx="258" cy="48" rx="7" ry="10" fill="#FFD17A" />
+                      </g>
+                      <!-- Noren Curtains & Warm Stalls -->
+                      <rect x="18" y="58" width="250" height="48" rx="4" fill="#231926" />
+                      <rect x="28" y="64" width="34" height="22" rx="2" fill="#C94B54" opacity="0.86" />
+                      <rect x="74" y="64" width="38" height="22" rx="2" fill="#85CED1" opacity="0.72" />
+                      <rect x="124" y="64" width="42" height="22" rx="2" fill="#FFE09E" opacity="0.82" />
+                      <rect x="178" y="64" width="36" height="22" rx="2" fill="#C94B54" opacity="0.78" />
+                      <rect x="224" y="64" width="34" height="22" rx="2" fill="#FFE09E" opacity="0.75" />
+                      <!-- Market Silhouettes & Umbrella -->
+                      <circle cx="64" cy="96" r="4" fill="#140F1A" />
+                      <rect x="60" y="100" width="8" height="16" fill="#140F1A" />
+                      <circle cx="152" cy="95" r="4" fill="#140F1A" />
+                      <rect x="148" y="99" width="8" height="17" fill="#140F1A" />
+                      <path d="M236 86 Q254 74 272 86 Z" fill="#D9453B" />
+                    </g>
+
+                    <!-- LAYER 3B: WINDING ROAD (道), CROSSWALK & CYCLIST -->
+                    <g>
+                      <path d="M78 886 Q320 868 520 894 T840 882 L840 968 L78 968 Z" fill="#2C2538" />
+                      <!-- Crosswalk Stripes -->
+                      <g fill="#F4EDE2" opacity="0.75">
+                        <rect x="366" y="894" width="28" height="6" rx="1" transform="skewX(-18)" />
+                        <rect x="372" y="908" width="28" height="6" rx="1" transform="skewX(-18)" />
+                        <rect x="378" y="922" width="28" height="6" rx="1" transform="skewX(-18)" />
+                        <rect x="384" y="936" width="28" height="6" rx="1" transform="skewX(-18)" />
+                      </g>
+                      <!-- Cyclist Silhouette -->
+                      <g transform="translate(274, 888)" fill="#16111F">
+                        <circle cx="0" cy="14" r="6" fill="none" stroke="#16111F" stroke-width="2" />
+                        <circle cx="22" cy="14" r="6" fill="none" stroke="#16111F" stroke-width="2" />
+                        <path d="M0 14 L10 6 L22 14 M10 6 L13 -4 L18 -4" fill="none" stroke="#16111F" stroke-width="2" />
+                        <circle cx="14" cy="-12" r="4.5" />
+                      </g>
+                    </g>
+
+                    <!-- Railing Posts & Top Rail -->
+                    <g stroke="#2C2338" stroke-width="3">
+                      <line x1="78" y1="818" x2="840" y2="826" stroke="#1F1929" stroke-width="4" />
+                      <line x1="150" y1="819" x2="150" y2="862" />
+                      <line x1="250" y1="820" x2="250" y2="860" />
+                      <line x1="350" y1="821" x2="350" y2="858" />
+                      <line x1="450" y1="822" x2="450" y2="858" />
+                      <line x1="550" y1="823" x2="550" y2="860" />
+                      <line x1="650" y1="824" x2="650" y2="862" />
+                      <line x1="750" y1="825" x2="750" y2="866" />
+                    </g>
+
+                    <!-- Glowing Japanese Paper Lanterns along the Riverside Path -->
+                    <g class="anim-lantern-glow">
+                      <!-- Left Lantern Post -->
+                      <line x1="168" y1="864" x2="168" y2="752" stroke="#1F1929" stroke-width="3.5" />
+                      <line x1="168" y1="758" x2="190" y2="758" stroke="#1F1929" stroke-width="2.5" />
+                      <ellipse cx="190" cy="774" rx="11" ry="15" fill="#FFCE73" filter="url(#softGlow)" opacity="0.65" />
+                      <ellipse cx="190" cy="774" rx="8" ry="11" fill="#FFF0C2" stroke="#D9534F" stroke-width="1" />
+                      <!-- Right Lantern Post -->
+                      <line x1="744" y1="870" x2="744" y2="756" stroke="#1F1929" stroke-width="3.5" />
+                      <line x1="744" y1="762" x2="722" y2="762" stroke="#1F1929" stroke-width="2.5" />
+                      <ellipse cx="722" cy="778" rx="11" ry="15" fill="#FFCE73" filter="url(#softGlow)" opacity="0.65" />
+                      <ellipse cx="722" cy="778" rx="8" ry="11" fill="#FFF0C2" stroke="#D9534F" stroke-width="1" />
+                    </g>
+
+                    <!-- Two Stylized Anime Silhouettes (Boy & Girl) Watching the Sunset -->
+                    <g transform="translate(524, 728)" fill="#181322">
+                      <!-- Rim-light aura from sunset -->
+                      <circle cx="28" cy="30" r="11" fill="#FFD19C" opacity="0.55" />
+                      <circle cx="64" cy="36" r="10" fill="#FFD19C" opacity="0.55" />
+
+                      <!-- Boy Silhouette (left, tall student coat, fluttering scarf) -->
+                      <circle cx="27" cy="31" r="10.5" />
+                      <!-- Hair tuft -->
+                      <path d="M17 28 Q22 18 33 21 Q38 23 38 30 L32 25 Z" />
+                      <!-- Fluttering Scarf -->
+                      <path d="M22 42 Q8 46 -6 38 Q4 52 18 51 Z" fill="#C94B54" />
+                      <!-- Body / Coat -->
+                      <path d="M15 44 Q27 40 39 44 L42 96 L36 142 L29 142 L27 102 L25 142 L18 142 L13 96 Z" />
+
+                      <!-- Girl Silhouette (right, slightly shorter, pleated skirt, breeze-swept hair) -->
+                      <circle cx="63" cy="38" r="9.5" />
+                      <!-- Swept-back anime hair -->
+                      <path d="M55 34 Q63 26 72 32 Q78 44 68 54 Q66 44 62 42 Z" />
+                      <!-- Fluttering Scarf -->
+                      <path d="M58 49 Q45 53 34 48 Q44 59 56 58 Z" fill="#85CED1" />
+                      <!-- Blazer & Pleated Skirt -->
+                      <path d="M53 50 Q63 47 73 50 L75 78 L80 100 L48 100 L52 78 Z" />
+                      <!-- Legs -->
+                      <rect x="55" y="100" width="5" height="42" rx="2" />
+                      <rect x="65" y="100" width="5" height="42" rx="2" />
+                    </g>
+                    <!-- Vibrant Multi-Depth Flying Sakura Petals (45+ across 3 depth layers) -->
+                    <g class="anim-petal-far" opacity="0.72">
+                      <use href="#sakuraPetal" transform="translate(154, 210) scale(0.75) rotate(-18)" fill="#FFD6E0" />
+                      <use href="#sakuraPetal" transform="translate(248, 178) scale(0.68) rotate(24)" fill="#FFC2D1" />
+                      <use href="#sakuraPetal" transform="translate(342, 224) scale(0.72) rotate(-32)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(438, 192) scale(0.64) rotate(15)" fill="#FFB3C6" />
+                      <use href="#sakuraPetal" transform="translate(534, 236) scale(0.74) rotate(-40)" fill="#FFD6E0" />
+                      <use href="#sakuraPetal" transform="translate(632, 202) scale(0.66) rotate(28)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(728, 254) scale(0.72) rotate(-12)" fill="#FFC2D1" />
+                      <use href="#sakuraPetal" transform="translate(198, 392) scale(0.7) rotate(38)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(388, 412) scale(0.65) rotate(-25)" fill="#FFB3C6" />
+                      <use href="#sakuraPetal" transform="translate(564, 396) scale(0.74) rotate(19)" fill="#FFD6E0" />
+                      <use href="#sakuraPetal" transform="translate(744, 428) scale(0.68) rotate(-34)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(284, 514) scale(0.7) rotate(44)" fill="#FFC2D1" />
+                      <use href="#sakuraPetal" transform="translate(492, 526) scale(0.66) rotate(-16)" fill="#FFD6E0" />
+                      <use href="#sakuraPetal" transform="translate(682, 518) scale(0.72) rotate(22)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(168, 616) scale(0.74) rotate(-29)" fill="#FFB3C6" />
+                    </g>
+
+                    <g class="anim-petal-slow" opacity="0.92">
+                      <use href="#sakuraPetal" transform="translate(312, 248) scale(1.15) rotate(-22)" fill="#FFD1DC" />
+                      <use href="#sakuraPetal" transform="translate(468, 352) scale(1.1) rotate(34)" fill="#FF9EB5" />
+                      <use href="#sakuraPetal" transform="translate(622, 442) scale(1.08) rotate(-14)" fill="#FFE8EC" />
+                      <use href="#sakuraPetal" transform="translate(214, 522) scale(1.12) rotate(42)" fill="#FFBDD0" />
+                      <use href="#sakuraPetal" transform="translate(518, 696) scale(1.06) rotate(-38)" fill="#FFD6DF" />
+                      <use href="#sakuraPetal" transform="translate(718, 594) scale(1.14) rotate(24)" fill="#FFA4BA" />
+                      <use href="#sakuraPetal" transform="translate(274, 304) scale(1.02) rotate(-8)" fill="#FFE6EC" />
+                      <use href="#sakuraPetal" transform="translate(412, 276) scale(1.16) rotate(52)" fill="#FF9EB5" />
+                      <use href="#sakuraPetal" transform="translate(588, 318) scale(1.05) rotate(-46)" fill="#FFD1DC" />
+                      <use href="#sakuraPetal" transform="translate(346, 468) scale(1.12) rotate(18)" fill="#FFBDD0" />
+                      <use href="#sakuraPetal" transform="translate(646, 654) scale(1.08) rotate(-28)" fill="#FFE8EC" />
+                      <use href="#sakuraPetal" transform="translate(442, 774) scale(1.15) rotate(32)" fill="#FFA4BA" />
+                    </g>
+
+                    <g class="anim-petal-mid" opacity="0.88">
+                      <use href="#sakuraPetal" transform="translate(188, 326) scale(1.02) rotate(18)" fill="#FFE4EA" />
+                      <use href="#sakuraPetal" transform="translate(402, 478) scale(1.12) rotate(-30)" fill="#FF92AD" />
+                      <use href="#sakuraPetal" transform="translate(578, 566) scale(1.08) rotate(48)" fill="#FFD2DC" />
+                      <use href="#sakuraPetal" transform="translate(326, 672) scale(1.0) rotate(-12)" fill="#FFF0F2" />
+                      <use href="#sakuraPetal" transform="translate(676, 742) scale(1.14) rotate(36)" fill="#FFAEC0" />
+                      <use href="#sakuraPetal" transform="translate(242, 738) scale(1.06) rotate(-42)" fill="#FFE4EA" />
+                      <use href="#sakuraPetal" transform="translate(382, 818) scale(1.1) rotate(24)" fill="#FF92AD" />
+                      <use href="#sakuraPetal" transform="translate(612, 824) scale(1.04) rotate(-18)" fill="#FFD2DC" />
+                      <use href="#sakuraPetal" transform="translate(768, 728) scale(1.12) rotate(40)" fill="#FFE8EC" />
+                      <!-- Foreground Soft-Blurred Bokeh Petals -->
+                      <path d="M142 634 C128 614, 102 620, 110 640 C118 654, 138 652, 142 634 Z" fill="#FFC9D6" opacity="0.62" filter="url(#petalBokeh)" transform="rotate(28 126 634)" />
+                      <path d="M768 484 C754 464, 728 470, 736 490 C744 504, 764 502, 768 484 Z" fill="#FF9FB5" opacity="0.58" filter="url(#petalBokeh)" transform="rotate(-20 752 484)" />
+                    </g>
+
+                    <g class="anim-petal-near" opacity="0.94">
+                      <use href="#sakuraPetal" transform="translate(134, 462) scale(1.62) rotate(34)" fill="#FF8FA8" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(296, 588) scale(1.48) rotate(-48)" fill="#FFD1DC" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(496, 612) scale(1.56) rotate(22)" fill="#FFA4BA" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(702, 514) scale(1.52) rotate(-32)" fill="#FFE4EA" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(198, 792) scale(1.68) rotate(56)" fill="#FF8FA8" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(556, 876) scale(1.58) rotate(-24)" fill="#FFD1DC" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(792, 668) scale(1.64) rotate(42)" fill="#FFA4BA" stroke="#FFE9A8" stroke-width="0.6" />
+                      <use href="#sakuraPetal" transform="translate(362, 912) scale(1.54) rotate(-54)" fill="#FFE8EC" stroke="#FFE9A8" stroke-width="0.6" />
+                    </g>
+
+                    <!-- =======================================================
+                         LAYER 5: FROSTED OBI BELLY BAND + SHIRITORI WORD CHAIN
+                         ======================================================= -->
+                    <rect x="78" y="968" width="762" height="220" fill="url(#obiFrost)" />
+                    <line x1="78" y1="968" x2="840" y2="968" stroke="url(#goldFoilCE)" stroke-width="2.2" />
+                    <line x1="78" y1="974" x2="840" y2="974" stroke="#FFF2D6" stroke-opacity="0.35" stroke-width="0.9" />
+
+                    <!-- SHIRITORI (しりとり) GLOWING WORD-CHAIN RIBBON -->
+                    <g transform="translate(114, 992)">
+                      <text x="0" y="14" fill="url(#goldFoilCE)" font-size="11" font-weight="700" letter-spacing="3" font-family="Zen Kaku Gothic New, sans-serif">SHIRITORI  しりとり  ·  CONNECTING WORDS</text>
+
+                      <!-- Golden Thread Connecting Arcs -->
+                      <g fill="none" stroke="url(#goldFoilCE)" stroke-width="1.4" stroke-dasharray="3 3" opacity="0.82">
+                        <path d="M88 46 Q106 34 124 46" />
+                        <path d="M212 46 Q230 34 248 46" />
+                        <path d="M336 46 Q354 34 372 46" />
+                        <path d="M460 46 Q478 34 496 46" />
+                        <path d="M584 46 Q602 34 620 46" />
+                      </g>
+
+                      <!-- Word Tag 1: さくら (sakura) -->
+                      <g transform="translate(0, 26)">
+                        <rect width="88" height="44" rx="10" fill="#FFF7EB" fill-opacity="0.94" stroke="#DFBC74" stroke-width="1.2" />
+                        <text x="44" y="23" text-anchor="middle" fill="#2B2421" font-size="16" font-weight="800" font-family="Shippori Mincho, serif">さく<tspan fill="#C93F34">ら</tspan></text>
+                        <text x="44" y="37" text-anchor="middle" fill="#6E5A52" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">cherry blossom</text>
+                      </g>
+
+                      <!-- Word Tag 2: らくがき (rakugaki) -->
+                      <g transform="translate(124, 26)">
+                        <rect width="88" height="44" rx="10" fill="#FFF7EB" fill-opacity="0.94" stroke="#DFBC74" stroke-width="1.2" />
+                        <text x="44" y="23" text-anchor="middle" fill="#2B2421" font-size="16" font-weight="800" font-family="Shippori Mincho, serif"><tspan fill="#C93F34">ら</tspan>くが<tspan fill="#1E7479">き</tspan></text>
+                        <text x="44" y="37" text-anchor="middle" fill="#6E5A52" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">sketch</text>
+                      </g>
+
+                      <!-- Word Tag 3: きつね (kitsune) -->
+                      <g transform="translate(248, 26)">
+                        <rect width="88" height="44" rx="10" fill="#FFF7EB" fill-opacity="0.94" stroke="#DFBC74" stroke-width="1.2" />
+                        <text x="44" y="23" text-anchor="middle" fill="#2B2421" font-size="16" font-weight="800" font-family="Shippori Mincho, serif"><tspan fill="#1E7479">き</tspan>つ<tspan fill="#C93F34">ね</tspan></text>
+                        <text x="44" y="37" text-anchor="middle" fill="#6E5A52" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">fox</text>
+                      </g>
+
+                      <!-- Word Tag 4: ねこ (neko) -->
+                      <g transform="translate(372, 26)">
+                        <rect width="88" height="44" rx="10" fill="#FFF7EB" fill-opacity="0.94" stroke="#DFBC74" stroke-width="1.2" />
+                        <text x="44" y="23" text-anchor="middle" fill="#2B2421" font-size="16" font-weight="800" font-family="Shippori Mincho, serif"><tspan fill="#C93F34">ね</tspan><tspan fill="#C93F34">こ</tspan></text>
+                        <text x="44" y="37" text-anchor="middle" fill="#6E5A52" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">cat</text>
+                      </g>
+
+                      <!-- Word Tag 5: こい (koi) -->
+                      <g transform="translate(496, 26)">
+                        <rect width="88" height="44" rx="10" fill="#FFF7EB" fill-opacity="0.94" stroke="#DFBC74" stroke-width="1.2" />
+                        <text x="44" y="23" text-anchor="middle" fill="#2B2421" font-size="16" font-weight="800" font-family="Shippori Mincho, serif"><tspan fill="#C93F34">こ</tspan><tspan fill="#C93F34">い</tspan></text>
+                        <text x="44" y="37" text-anchor="middle" fill="#6E5A52" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">love</text>
+                      </g>
+
+                      <!-- Word Tag 6: いろどり (irodori) -->
+                      <g transform="translate(620, 26)">
+                        <rect width="88" height="44" rx="10" fill="#C93F34" stroke="#F6E5BA" stroke-width="1.4" />
+                        <text x="44" y="23" text-anchor="middle" fill="#FFFDF8" font-size="16" font-weight="800" font-family="Shippori Mincho, serif"><tspan fill="#FFE394">い</tspan>ろどり</text>
+                        <text x="44" y="37" text-anchor="middle" fill="#FFE8EC" font-size="9" font-weight="600" font-family="Zen Kaku Gothic New, sans-serif">colors · irodori</text>
+                      </g>
+                    </g>
+
+                    <!-- Thin divider inside Obi -->
+                    <line x1="114" y1="1084" x2="804" y2="1084" stroke="url(#goldFoilCE)" stroke-opacity="0.38" stroke-width="1" />
+                  </g>
+
+                  <!-- =======================================================
+                       LAYER 6: DEBOSSED GOLD-FOIL FRAME & KUMIKO CORNERS
+                       ======================================================= -->
+                  <rect x="104" y="34" width="706" height="1120" rx="6" fill="none" stroke="url(#goldFoilCE)" stroke-width="1.8" stroke-opacity="0.78" />
+                  <g stroke="url(#goldFoilCE)" stroke-width="1.5" fill="none" opacity="0.9">
+                    <path d="M104 68 L138 68 L138 34 M104 50 L120 50 L120 34" />
+                    <path d="M810 68 L776 68 L776 34 M810 50 L794 50 L794 34" />
+                    <path d="M104 1120 L138 1120 L138 1154 M104 1138 L120 1138 L120 1154" />
+                    <path d="M810 1120 L776 1120 L776 1154 M810 1138 L794 1138 L794 1154" />
+                  </g>
+
+                  <!-- =======================================================
+                       LAYER 7: WOVEN LINEN BOOKCLOTH SPINE & RAISED BANDS
+                       ======================================================= -->
+                  <rect x="0" y="0" width="78" height="1188" fill="url(#linenCloth)" />
+                  <rect x="0" y="0" width="78" height="1188" fill="url(#spineShade)" />
+                  <rect x="78" y="0" width="24" height="1188" fill="url(#hingeShadow)" />
+                  <line x1="72" y1="0" x2="72" y2="1188" stroke="url(#goldFoilCE)" stroke-width="1.8" />
+                  <line x1="78" y1="0" x2="78" y2="1188" stroke="#090706" stroke-width="1" />
+
+                  <g>
+                    <rect x="0" y="142" width="72" height="10" fill="#0B0807" opacity="0.55" />
+                    <line x1="0" y1="142" x2="72" y2="142" stroke="url(#goldFoilCE)" stroke-width="1.1" />
+                    <line x1="0" y1="152" x2="72" y2="152" stroke="url(#goldFoilCE)" stroke-width="1.1" />
+                    <rect x="0" y="1022" width="72" height="10" fill="#0B0807" opacity="0.55" />
+                    <line x1="0" y1="1022" x2="72" y2="1022" stroke="url(#goldFoilCE)" stroke-width="1.1" />
+                    <line x1="0" y1="1032" x2="72" y2="1032" stroke="url(#goldFoilCE)" stroke-width="1.1" />
+                  </g>
+
+                  <g transform="translate(39, 588) rotate(-90)">
+                    <text x="0" y="0" text-anchor="middle" fill="url(#goldFoilCE)" font-size="16" font-weight="700" letter-spacing="5" font-family="Shippori Mincho, Georgia, serif">
+                      いろどり日本語文法  ·  N5–N4
+                    </text>
+                  </g>
+                  <circle cx="36" cy="1102" r="17" fill="none" stroke="url(#goldFoilCE)" stroke-width="1.5" />
+                  <text x="36" y="1109" text-anchor="middle" fill="url(#goldFoilCE)" font-size="16" font-weight="700" font-family="Shippori Mincho, serif">文</text>
+
+                  <!-- =======================================================
+                       LAYER 8: EDITORIAL TYPOGRAPHY & HANKO SEAL
+                       ======================================================= -->
+                  <g transform="translate(456, 106)">
+                    <text x="0" y="0" text-anchor="middle" fill="#FFE8BC" font-size="12.5" font-weight="700" letter-spacing="5.5" font-family="Zen Kaku Gothic New, sans-serif">ANIME EDITION  ·  CEFR A1–A2</text>
+                    <line x1="-130" y1="15" x2="130" y2="15" stroke="url(#goldFoilCE)" stroke-width="1" stroke-opacity="0.72" />
+                    <rect x="-128" y="28" width="256" height="27" rx="13.5" fill="#161722" fill-opacity=".34" stroke="url(#goldFoilCE)" stroke-width="1.2" />
+                    <text x="2" y="46.5" text-anchor="middle" fill="#FFF8EE" font-size="13.5" font-weight="700" letter-spacing="3.6" font-family="Zen Kaku Gothic New, sans-serif">UNOFFICIAL STUDY BOOK</text>
+                  </g>
+
+                  <g transform="translate(456, 256)">
+                    <text x="0" y="0" text-anchor="middle" fill="url(#goldVertical)" font-size="92" font-weight="800" letter-spacing="8" font-family="Shippori Mincho, Georgia, serif" style="filter: drop-shadow(0 6px 18px rgba(24,18,38,0.45));">IRODORI</text>
+                    <text x="0" y="44" text-anchor="middle" fill="#FFF8EE" font-size="19" font-weight="700" letter-spacing="7" font-family="Zen Kaku Gothic New, sans-serif">N5–N4 GRAMMAR BOOK</text>
+                    <text x="0" y="74" text-anchor="middle" fill="#FFE6D6" font-size="13.5" font-weight="500" letter-spacing="2" font-family="Zen Kaku Gothic New, sans-serif">Starter, Elementary 1 &amp; 2 — Everyday Japanese Through Stories</text>
+                  </g>
+
+                  <!-- Vertical Japanese Tategaki Calligraphy Cartouche -->
+                  <g transform="translate(734, 240)">
+                    <rect x="-23" y="-10" width="46" height="292" rx="6" fill="#FFF9F0" fill-opacity="0.93" stroke="url(#goldFoilCE)" stroke-width="1.5" />
+                    <g fill="#231B26" font-size="17" font-weight="700" font-family="Shippori Mincho, Hiragino Mincho ProN, serif">
+                      <text x="0" y="18" text-anchor="middle">い</text>
+                      <text x="0" y="42" text-anchor="middle">ろ</text>
+                      <text x="0" y="66" text-anchor="middle">ど</text>
+                      <text x="0" y="90" text-anchor="middle">り</text>
+                      <circle cx="0" cy="110" r="2.1" fill="#C9A96E" />
+                      <text x="0" y="136" text-anchor="middle" font-size="14" fill="#C93F34">N5</text>
+                      <text x="0" y="158" text-anchor="middle" font-size="14" fill="#C93F34">・</text>
+                      <text x="0" y="180" text-anchor="middle" font-size="14" fill="#C93F34">N4</text>
+                      <circle cx="0" cy="200" r="2.1" fill="#C9A96E" />
+                      <text x="0" y="228" text-anchor="middle" fill="#B83B2A">文</text>
+                      <text x="0" y="256" text-anchor="middle" fill="#B83B2A">法</text>
+                    </g>
+                  </g>
+
+                  <!-- Distressed Vermilion Hanko Seal Stamp (文法) -->
+                  <g transform="translate(134, 342) rotate(-5)" filter="url(#inkDistress)">
+                    <circle cx="34" cy="34" r="32" fill="#FFF7EB" fill-opacity="0.18" stroke="#D9453B" stroke-width="3.2" stroke-opacity="0.94" />
+                    <circle cx="34" cy="34" r="26" fill="none" stroke="#D9453B" stroke-width="1.2" stroke-opacity="0.78" />
+                    <text x="34" y="32" text-anchor="middle" fill="#D9453B" font-size="20" font-weight="800" font-family="Shippori Mincho, serif">文</text>
+                    <text x="34" y="54" text-anchor="middle" fill="#D9453B" font-size="20" font-weight="800" font-family="Shippori Mincho, serif">法</text>
+                  </g>
+
+                  <!-- Bottom Obi Stats Row -->
+                  <g transform="translate(136, 1104)">
+                    <text x="0" y="22" fill="url(#goldFoilCE)" font-size="24" font-weight="800" font-family="Shippori Mincho, serif">108</text>
+                    <text x="0" y="42" fill="#E6DDE8" font-size="11" font-weight="500" letter-spacing="1.4" font-family="Zen Kaku Gothic New, sans-serif">SECTIONS · 20 UNITS</text>
+
+                    <line x1="176" y1="4" x2="176" y2="46" stroke="url(#goldFoilCE)" stroke-opacity="0.45" />
+
+                    <text x="206" y="22" fill="#85CED1" font-size="24" font-weight="800" font-family="Shippori Mincho, serif">≈ 49 h</text>
+                    <text x="206" y="42" fill="#E6DDE8" font-size="11" font-weight="500" letter-spacing="1.4" font-family="Zen Kaku Gothic New, sans-serif">SAVED (~34% FASTER)</text>
+
+                    <line x1="398" y1="4" x2="398" y2="46" stroke="url(#goldFoilCE)" stroke-opacity="0.45" />
+
+                    <rect x="424" y="4" width="84" height="32" rx="16" fill="#C93F34" />
+                    <text x="466" y="25" text-anchor="middle" fill="#FFF8EB" font-size="12.5" font-weight="700" letter-spacing="1" font-family="Zen Kaku Gothic New, sans-serif">JLPT N5</text>
+
+                    <rect x="518" y="4" width="84" height="32" rx="16" fill="none" stroke="url(#goldFoilCE)" stroke-width="1.5" />
+                    <text x="560" y="25" text-anchor="middle" fill="url(#goldFoilCE)" font-size="12.5" font-weight="700" letter-spacing="1" font-family="Zen Kaku Gothic New, sans-serif">JLPT N4</text>
+                  </g>
+                </svg>

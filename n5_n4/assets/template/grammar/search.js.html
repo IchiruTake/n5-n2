@@ -1,0 +1,96 @@
+<script>
+{
+  // search over section titles, patterns, tables, examples and explanations; the index is read from the page on first use
+  const q = document.getElementById('q'), box = document.getElementById('qr'), bar = document.querySelector('.bar'), root = document.documentElement;
+  const hira = s => s.normalize('NFKC').toLowerCase().replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96)).replace(/[\s〜~～・。、！？!?()（）…]/g, '');
+  const TB = {}; [['', 'あいうえお'], ['k', 'かきくけこ'], ['s', 'さしすせそ'], ['t', 'たちつてと'], ['n', 'なにぬねの'], ['h', 'はひふへほ'], ['m', 'まみむめも'], ['r', 'らりるれろ'], ['g', 'がぎぐげご'], ['z', 'ざじずぜぞ'], ['d', 'だぢづでど'], ['b', 'ばびぶべぼ'], ['p', 'ぱぴぷぺぽ']].forEach(([c, r]) => [...r].forEach((k, i) => TB[k] = c + 'aiueo'[i]));
+  Object.assign(TB, {や:'ya', ゆ:'yu', よ:'yo', わ:'wa', を:'o', ん:'n', ゔ:'vu'});
+  const SM = {ゃ:'ya', ゅ:'yu', ょ:'yo', ぁ:'a', ぃ:'i', ぅ:'u', ぇ:'e', ぉ:'o'};
+  const rom = s => { let o = '', dbl = false; for (const c of s) {
+    if (c === 'っ') { dbl = true; continue; }
+    if (c === 'ー') { o += o.slice(-1); continue; }
+    if (SM[c]) { const y = SM[c].length > 1, soft = /[stz]i$/.test(o); o = o.replace(/[aiueo]$/, '') + (y ? SM[c] : soft ? 'y' + SM[c] : SM[c]); continue; }
+    const r = TB[c] || (/[a-z0-9]/.test(c) ? c : ''); o += (dbl && r ? r[0] : '') + r; dbl = false; } return o; };
+  // same spelling for shi/si, chi/ti, tsu/tu, fu/hu, ji/zi, n'/nn, shimbun/shinbun …; canon() also ignores vowel length
+  const spell = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]/g, '').replace(/cch/g, 'tch').replace(/shi/g, 'si').replace(/sh/g, 'sy').replace(/chi/g, 'ti').replace(/ch/g, 'ty').replace(/tsu/g, 'tu').replace(/f(?=u)/g, 'h').replace(/f/g, 'h').replace(/j(?=i)/g, 'z').replace(/jy?/g, 'zy').replace(/di/g, 'zi').replace(/d[zu]u?/g, 'zu').replace(/wo/g, 'o').replace(/m(?=[bp])/g, 'n').replace(/nn+/g, 'n').replace(/syi/g, 'si').replace(/tyi/g, 'ti').replace(/zyi/g, 'zi');
+  const canon = s => spell(s).replace(/ou/g, 'o').replace(/ei/g, 'e').replace(/([aiueo])\1+/g, '$1');
+  const JP = /[ぁ-ヿ一-鿿々]/, JR = /[ぁ-ヿ一-鿿々〜～ー]+/g;
+  const esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt(0)};`), tidy = s => s.replace(/\s+/g, ' ').trim();
+  // one element -> text as written, text in kana, romaji, English part
+  const read = el => { let w = '', k = '', ro = '', en = ''; const go = n => { for (const c of n.childNodes) {
+      if (c.nodeType === 3) { w += c.data; k += c.data; } else if (c.nodeType === 1) {
+        if (c.tagName === 'RUBY') { for (const x of c.childNodes) { if (x.nodeName === 'RT') k += x.textContent; else if (x.nodeName !== 'RP') { w += x.textContent; } } }
+        else if (c.classList.contains('ro')) ro += ' ' + c.textContent; else if (c.classList.contains('en')) en += ' ' + c.textContent; else if (c.classList.contains('lv')) continue;
+        else { go(c); if (/^(TD|LI|P|DIV)$/.test(c.tagName)) { w += ' '; k += ' '; } } } } };
+    go(el); return {w: tidy(w), k: tidy(k), ro: tidy(ro), en: tidy(en)}; };
+  const KIND = [['', 0], ['Pattern', 1], ['Table', 2], ['Example', 3], ['Explanation', 4]];
+  let D = null;
+  const build = () => {
+    if (D) return; D = []; let sec = null, unit = '';
+    const add = (el, kind, w, k, ro, en) => { const r = JP.test(k) ? (k.match(JR) || []).map(hira).flatMap(x => { const a = canon(rom(x)); return /[はへ]$/.test(x) ? [a, a.replace(/ha$/, 'wa').replace(/he$/, 'e')] : [a]; }).filter(Boolean) : [];
+      D.push({el, kind, w, ro, en, sec, unit, hw: hira(w), hk: hira(k), runs: [...new Set([...(w.match(JR) || []), ...(k.match(JR) || [])].map(hira))], c: ' ' + (ro ? ro.split(/[\s\-]+/).map(canon).filter(Boolean).join(' ') : r.join(' ')), rr: r, e: (en || w).toLowerCase()}); };
+    for (const el of document.querySelectorAll('main h2[id^=u], main h3[id^=s], main .goal, main .pat, main tbody tr, main .ex, main .dl, main .cv > p, main .box p:not(.bt), main .box li, main .cv > ol > li, main .cv > ul > li, main .les')) {
+      const {w, k, ro, en} = read(el), T = el.tagName;
+      if (T === 'H2') { unit = w.match(/^\d+/)?.[0] || ''; sec = {id: el.id, t: w, n: 'Unit ' + unit}; add(el, 0, w, k, '', w); }
+      else if (T === 'H3') { sec = {id: el.id, t: w, n: w.match(/^[\d.]+/)?.[0] || ''}; add(el, 0, w, k, '', w); }
+      else if (!sec || el.matches('.time')) continue;
+      else if (el.matches('.goal')) { const h = D.findLast(d => d.kind === 0); if (h) h.goal = w.replace(/^Goal\s*/, ''); }
+      else if (el.matches('.pat')) add(el, 1, w, k, ro, el.querySelector('em') ? tidy([...el.querySelectorAll('em')].map(x => x.textContent).join(' ')) : '');
+      else if (T === 'TR') { const c = [...el.cells].map(read), i = Math.max(0, c.findIndex(x => JP.test(x.w))); add(el, 2, c[i].w, c.map(x => x.k).join(' '), c.map(x => x.ro).join(' ').trim(), c.filter((_, j) => j !== i).map(x => x.w).join(' · ')); const d = D.at(-1); d.fj = d.hw + '|' + hira(c[i].k); d.fr = ' ' + c[i].ro.split(/[\s\-]+/).map(canon).filter(Boolean).join(' '); d.hw = hira(c.map(x => x.w).join(' ')); d.x = c.map(x => x.w).join(' ').toLowerCase(); d.e = c.map(x => x.w.split(' — ')[0]).join(' ').toLowerCase(); }
+      else if (el.matches('.ex, .dl')) { const j = read(el.querySelector('.jp')); add(el, 3, j.w, j.k, ro, en); }
+      else if (el.matches('.les')) { add(el, 4, w, k, '', w); D.at(-1).les = tidy(el.querySelector('.lh')?.textContent || '') ; }
+      else add(el, 4, w, k, '', w);
+    }
+  };
+  const find = raw => {
+    raw = raw.normalize('NFKC').trim().toLowerCase(); const jp = JP.test(raw), out = [];
+    if (jp) { const h = hira(raw).replace(/[a-z]+$/, ''); if (!h) return [];
+      for (const d of D) { let s = 99; const i = Math.max(d.hw.indexOf(h), d.hk.indexOf(h));
+        if (i < 0) continue;
+        s = d.runs.includes(h) ? 0 : d.runs.some(x => x.startsWith(h)) ? .8 : 1.6; if (d.fj && !d.fj.includes(h)) s += 2.4; out.push([s + d.kind * 1.1, d]); }
+    } else { if (!/[a-z0-9]/.test(raw)) return [];
+      const c0 = canon(raw), c = c0.replace(/sy$/, 's').replace(/ty$|c$/, 't').replace(/zy$/, 'z'), pat = [...c].join(' ?'), W = c && new RegExp(' ' + pat + '(?= |$)'), H = c && new RegExp(' ' + pat), X = c.length > 2 && new RegExp(pat);
+      const Q = s => s.replace(/[^a-z0-9' ]/g, '\\$&'), toks = raw.split(/\s+/).filter(x => /[a-z0-9]/.test(x)).map(x => new RegExp('(^|[^a-z0-9])' + Q(x))), whole = new RegExp('(^|[^a-z0-9])' + Q(raw) + '($|[^a-z0-9])');
+      const num = /^\d+(\.\d+)?$/.test(raw);
+      for (const d of D) { let s = 99;
+        if (num) { if (d.kind === 0 && (d.sec.n === raw || d.sec.n === 'Unit ' + raw)) s = 0; else if (d.kind === 0 && d.sec.n.startsWith(raw + '.')) s = .5; }
+        if (c && !num) { if (d.rr.includes(c0)) s = 0; else if (W.test(d.c)) s = .5; else if (H.test(d.c)) s = 1.2; else if (X && X.test(d.c)) s = 1.9; if (s < 99 && d.fr && !(X || H).test(d.fr) && !d.rr.includes(c0)) s += 2.4; }
+        if (s > .3 && whole.test(d.e)) s = Math.min(s, .3); else if (s > 1 && raw.length > 2 && toks.length && toks.every(x => x.test(d.e))) s = 1;
+        if (s === 99 && d.x && whole.test(d.x)) s = 2;
+        if (s === 99 && d.goal && raw.length > 2 && toks.length && toks.every(x => x.test(d.goal.toLowerCase()))) s = 2;
+        if (s < 99) out.push([s + d.kind * 1.1, d]); } }
+    // short texts first; at most 3 results of one kind from one section
+    const n = new Map(); return out.map(([s, d]) => [s + (d.unit === '0' ? 2 : 0) + Math.min(d.w.length, 200) / 250, d]).sort((a, b) => a[0] - b[0]).filter(([, d]) => { if (!d.kind) return true; const k = d.sec.id + d.kind, c = n.get(k) || 0; n.set(k, c + 1); return c < 3; });
+  };
+  // long texts: start near the first match
+  const clip = (t, v) => { const i = t.toLowerCase().indexOf(v.trim().toLowerCase()), a = i > 45 ? t.lastIndexOf(' ', i - 30) + 1 || i - 30 : 0; t = (a ? '… ' : '') + t.slice(a, a + 150); const j = t.toLowerCase().indexOf(v.trim().toLowerCase()); return j < 0 ? esc(t) : esc(t.slice(0, j)) + '<mark>' + esc(t.slice(j, j + v.trim().length)) + '</mark>' + esc(t.slice(j + v.trim().length)); };
+  let sel = -1, top = [];
+  const mark = i => { const as = [...box.querySelectorAll('a')]; if (!as.length) return; sel = (i + as.length) % as.length; as.forEach((a, k) => a.setAttribute('aria-selected', k === sel)); as[sel].scrollIntoView({block: 'nearest'}); q.setAttribute('aria-activedescendant', as[sel].id); };
+  const hide = () => { box.hidden = true; q.setAttribute('aria-expanded', false); q.removeAttribute('aria-activedescendant'); };
+  const show = () => {
+    const v = q.value; if (!v.trim()) return hide();
+    build(); const r = find(v); top = r.slice(0, 40).map(x => x[1]);
+    box.innerHTML = top.map((d, i) => { const long = d.kind === 4, two = d.kind === 0 ? d.goal || '' : long ? d.sec.t : d.en;
+      return `<a role="option" id="qo${i}" href="#${d.kind || !d.el.id ? d.sec.id : d.el.id}"><span><span class="qw${long ? ' qt' : ''}">${clip(d.w, v)}</span>${d.ro && d.ro.length < 46 ? `<span class="qk"><i>${esc(d.ro)}</i></span>` : ''}</span><span class="qe">${clip(two, v)}</span><span class="qu"><b>${d.les ? esc(d.les) : d.kind ? KIND[d.kind][0] : /^Unit/.test(d.sec.n) ? 'Unit' : 'Section'}</b><br>${esc(d.kind ? d.sec.n : d.sec.n.replace('Unit ', ''))}</span></a>`; }).join('')
+      + (r.length > 40 ? `<p>${r.length - 40} more. Type more letters to narrow the list.</p>` : r.length ? '' : '<p>Nothing found. Try the ending alone (たら, temo), or an English word (if, must).</p>');
+    box.hidden = false; q.setAttribute('aria-expanded', true); box.scrollTop = 0; if (r.length) mark(0);
+  };
+  let tm; q.addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(show, 80); });
+  q.addEventListener('focus', () => { build(); if (q.value) show(); });
+  q.addEventListener('keydown', e => {
+    if (e.isComposing) return;
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); if (box.hidden) show(); else mark(sel + (e.key === 'ArrowDown' ? 1 : -1)); }
+    else if (e.key === 'Enter') { e.preventDefault(); clearTimeout(tm); const k = sel; show(); if (k > 0) mark(k); box.querySelector('[aria-selected=true]')?.click(); }
+    else if (e.key === 'Escape') hide();
+  });
+  box.addEventListener('click', e => { const a = e.target.closest('a'); if (!a) return; const d = top[+a.id.slice(2)];
+    document.querySelector('main .hit')?.classList.remove('hit');
+    if (d.kind) { e.preventDefault(); history.pushState(null, '', a.getAttribute('href')); d.el.classList.add('hit'); showSection(d.el); d.el.scrollIntoView({block: 'start'}); requestAnimationFrame(() => d.el.scrollIntoView({block: 'start'})); }
+    hide(); q.blur(); });
+  document.addEventListener('pointerdown', e => { if (!e.target.closest('.sq')) hide(); });
+  document.addEventListener('keydown', e => { if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); q.select(); } });
+  // the printed contents page is hidden on screen: the hero button opens the contents list instead
+  document.querySelectorAll('a[href="#contents"]').forEach(x => x.addEventListener('click', e => { e.preventDefault(); const c = document.getElementById('b-toc'); if (c.getAttribute('aria-expanded') !== 'true') c.click(); document.getElementById('main').scrollIntoView(); }));
+  new ResizeObserver(() => root.style.setProperty('--bar', bar.offsetHeight + 'px')).observe(bar);
+}
+</script>
