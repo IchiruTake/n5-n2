@@ -1,0 +1,1526 @@
+{
+ "L1": {
+  "title": "あたらしいともだち",
+  "en": "New Friends",
+  "points": [
+   {
+    "n": 1,
+    "label": "XはYです",
+    "en": "X is Y",
+    "sec": [
+     "s1-2",
+     "s2-1"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Question sentences: 〜か",
+    "en": "Asking questions",
+    "sec": [
+     "s1-2"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "N1のN2",
+    "en": "N2 of N1; linking nouns",
+    "sec": [
+     "s2-2"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "Numbers 0–100",
+    "en": "Numbers 0–100",
+    "sec": [
+     "s4-6"
+    ],
+    "extra": true,
+    "group": "numbers",
+    "lessons": [
+     "L1",
+     "L2"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "Time: 〜時・〜分《ふん》",
+    "en": "Telling the time",
+    "sec": [
+     "s4-7"
+    ],
+    "extra": true
+   }
+  ]
+ },
+ "L2": {
+  "title": "かいもの",
+  "en": "Shopping",
+  "points": [
+   {
+    "n": 1,
+    "label": "これ・それ・あれ・どれ",
+    "en": "this one, that one, which one",
+    "sec": [
+     "s3-1",
+     "s3-2"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "この・その・あの・どの + N",
+    "en": "this/that/which N",
+    "sec": [
+     "s3-1",
+     "s3-2"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "ここ・そこ・あそこ・どこ",
+    "en": "here, there, where",
+    "sec": [
+     "s3-1"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "だれのN",
+    "en": "whose N",
+    "sec": [
+     "s2-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 5,
+    "label": "Nも",
+    "en": "N too",
+    "sec": [
+     "s2-3"
+    ],
+    "group": "mo",
+    "lessons": [
+     "L2",
+     "L4"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "Nじゃないです",
+    "en": "is not N",
+    "sec": [
+     "s2-1"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "〜ね・〜よ",
+    "en": "sentence endings: right? / I tell you",
+    "sec": [
+     "s17-2"
+    ]
+   },
+   {
+    "n": 8,
+    "label": "Numbers over 100",
+    "en": "Numbers over 100",
+    "sec": [
+     "s4-6"
+    ],
+    "extra": true,
+    "group": "numbers",
+    "lessons": [
+     "L1",
+     "L2"
+    ]
+   }
+  ]
+ },
+ "L3": {
+  "title": "デートの約束",
+  "en": "Making a Date",
+  "points": [
+   {
+    "n": 1,
+    "label": "Verb conjugation: V-る → V-ます",
+    "en": "Verb groups and ます forms",
+    "sec": [
+     "s5-1",
+     "s8-1"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Verb types and the present tense",
+    "en": "Non-past: habit and future",
+    "sec": [
+     "s5-1",
+     "s8-4"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "Particles を・で・に・へ",
+    "en": "Object, place, goal and time particles",
+    "sec": [
+     "s7-1",
+     "s7-3"
+    ],
+    "group": "particles",
+    "lessons": [
+     "L3",
+     "L10"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "Time words with or without に",
+    "en": "When to use に with time",
+    "sec": [
+     "s4-5"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-ませんか",
+    "en": "Would you like to …?",
+    "sec": [
+     "s5-4"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "Frequency adverbs: 毎日・よく・あまり・ぜんぜん",
+    "en": "How often",
+    "sec": [
+     "s5-2"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "Word order",
+    "en": "Word order",
+    "sec": [
+     "s1-1"
+    ],
+    "iro": "part",
+    "iro_has": "used in every example, but no note about it",
+    "iro_adds": "the word-group cards and how to move them"
+   },
+   {
+    "n": 8,
+    "label": "Topic particle は",
+    "en": "Topic は",
+    "sec": [
+     "s1-2",
+     "s7-2"
+    ]
+   }
+  ]
+ },
+ "L4": {
+  "title": "初めてのデート",
+  "en": "The First Date",
+  "points": [
+   {
+    "n": 1,
+    "label": "Xがあります・います",
+    "en": "There is X; to have",
+    "sec": [
+     "s4-1",
+     "s4-4"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "XはYの上です",
+    "en": "Where things are",
+    "sec": [
+     "s4-3",
+     "s4-2"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "Nでした・Nじゃなかったです",
+    "en": "was / was not N",
+    "sec": [
+     "s2-1"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-ました・V-ませんでした",
+    "en": "did / did not",
+    "sec": [
+     "s5-1"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "も with other particles",
+    "en": "also (object, place, time)",
+    "sec": [
+     "s2-3"
+    ],
+    "group": "mo",
+    "lessons": [
+     "L2",
+     "L4"
+    ],
+    "iro": "part",
+    "iro_has": "も alone, どこにも",
+    "iro_adds": "にも, でも and the other pairs"
+   },
+   {
+    "n": 6,
+    "label": "一時間",
+    "en": "Length of time",
+    "sec": [
+     "s4-5",
+     "s4-7"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "たくさん",
+    "en": "a lot of (quantity word)",
+    "sec": [
+     "s5-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 8,
+    "label": "N1とN2; Nと",
+    "en": "and; together with",
+    "sec": [
+     "s2-2",
+     "s7-1"
+    ]
+   },
+   {
+    "n": 9,
+    "label": "Days, weeks, months, years",
+    "en": "Days, weeks, months, years",
+    "sec": [
+     "s4-7"
+    ],
+    "extra": true
+   }
+  ]
+ },
+ "L5": {
+  "title": "沖縄旅行",
+  "en": "A Trip to Okinawa",
+  "points": [
+   {
+    "n": 1,
+    "label": "Adjectives: present tense",
+    "en": "い-adj and な-adj, present",
+    "sec": [
+     "s6-2",
+     "s6-1"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Adjectives: past tense",
+    "en": "い-adj and な-adj, past",
+    "sec": [
+     "s6-2"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "Adjective + N",
+    "en": "Adjectives before nouns",
+    "sec": [
+     "s6-3"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "好き（な）・きらい（な）",
+    "en": "like / dislike",
+    "sec": [
+     "s6-8"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-ましょう・V-ましょうか",
+    "en": "Let's … / Shall we …?",
+    "sec": [
+     "s5-4"
+    ],
+    "group": "mashou",
+    "lessons": [
+     "L5",
+     "L6"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "Counting: 〜枚《まい》 etc.",
+    "en": "Counting things with counters",
+    "sec": [
+     "s4-5"
+    ],
+    "group": "counting",
+    "lessons": [
+     "L5",
+     "L7",
+     "L14"
+    ],
+    "iro": "part",
+    "iro_has": "a number in an order",
+    "iro_adds": "the table of counters and their sound changes"
+   }
+  ]
+ },
+ "L6": {
+  "title": "ロバートさんの一日",
+  "en": "A Day in Robert's Life",
+  "points": [
+   {
+    "n": 1,
+    "label": "Te-form",
+    "en": "How to make V-て",
+    "sec": [
+     "s8-3",
+     "s8-2"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-てください",
+    "en": "Please do",
+    "sec": [
+     "s10-1"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-て、V",
+    "en": "Do A and then B",
+    "sec": [
+     "s9-1"
+    ],
+    "group": "tejoin",
+    "lessons": [
+     "L6",
+     "L7"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-てもいいです",
+    "en": "You may",
+    "sec": [
+     "s10-2"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-てはいけません",
+    "en": "You must not",
+    "sec": [
+     "s10-3"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "S。〜から",
+    "en": "giving a reason after the statement",
+    "sec": [
+     "s13-3"
+    ],
+    "group": "kara",
+    "lessons": [
+     "L6",
+     "L9"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "V-ましょうか (offer)",
+    "en": "Shall I …?",
+    "sec": [
+     "s5-4"
+    ],
+    "group": "mashou",
+    "lessons": [
+     "L5",
+     "L6"
+    ]
+   }
+  ]
+ },
+ "L7": {
+  "title": "家族の写真",
+  "en": "Family Picture",
+  "points": [
+   {
+    "n": 1,
+    "label": "V-ている (action in progress)",
+    "en": "be doing",
+    "sec": [
+     "s9-2"
+    ],
+    "group": "teiru",
+    "lessons": [
+     "L7",
+     "L18"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-ている (result of a change)",
+    "en": "state after a change",
+    "sec": [
+     "s9-2"
+    ],
+    "group": "teiru",
+    "lessons": [
+     "L7",
+     "L18"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "XはYが い-adj/な-adj",
+    "en": "X has a long/big … (as for X, Y is …)",
+    "sec": [
+     "s7-2",
+     "s15-1"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "い-adj 〜くて; な-adj/N で",
+    "en": "joining adjectives and nouns",
+    "sec": [
+     "s6-4"
+    ],
+    "group": "tejoin",
+    "lessons": [
+     "L6",
+     "L7"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-ます stem + に行く",
+    "en": "go to do",
+    "sec": [
+     "s5-5"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "Counting people: 〜人",
+    "en": "Counting people",
+    "sec": [
+     "s4-5"
+    ],
+    "group": "counting",
+    "lessons": [
+     "L5",
+     "L7",
+     "L14"
+    ]
+   }
+  ]
+ },
+ "L8": {
+  "title": "バーベキュー",
+  "en": "Barbecue",
+  "points": [
+   {
+    "n": 1,
+    "label": "Short forms: present",
+    "en": "Plain non-past forms",
+    "sec": [
+     "s8-2",
+     "s8-3",
+     "s6-2"
+    ],
+    "group": "short",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Short forms in informal speech",
+    "en": "Casual conversation",
+    "sec": [
+     "s8-5",
+     "s1-3"
+    ],
+    "group": "informal",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "〜と思います",
+    "en": "I think that …",
+    "sec": [
+     "s16-1"
+    ],
+    "group": "toomou",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "〜と言っていました",
+    "en": "Someone said that …",
+    "sec": [
+     "s16-2"
+    ],
+    "group": "toitte",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-ないでください",
+    "en": "Please don't",
+    "sec": [
+     "s10-1"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "V-るのが好きです・上手です",
+    "en": "like / be good at doing",
+    "sec": [
+     "s15-3",
+     "s6-8"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "Subject particle が",
+    "en": "が for who / what (new information)",
+    "sec": [
+     "s7-2"
+    ],
+    "iro": "part",
+    "iro_has": "が in fixed patterns: が あります, が 好きです",
+    "iro_adds": "は and が compared: old and new information"
+   },
+   {
+    "n": 8,
+    "label": "何か・何も",
+    "en": "something, anything / nothing",
+    "sec": [
+     "s5-3",
+     "s17-4"
+    ],
+    "group": "someno",
+    "lessons": [
+     "L8",
+     "L10"
+    ]
+   }
+  ]
+ },
+ "L9": {
+  "title": "かぶき",
+  "en": "Kabuki",
+  "points": [
+   {
+    "n": 1,
+    "label": "Short forms: past",
+    "en": "Plain past forms",
+    "sec": [
+     "s8-2",
+     "s8-3",
+     "s6-2"
+    ],
+    "group": "short",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Past short forms in informal speech",
+    "en": "Casual past",
+    "sec": [
+     "s8-5"
+    ],
+    "group": "informal",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "Past short form + と思います",
+    "en": "I think that … was/did",
+    "sec": [
+     "s16-1"
+    ],
+    "group": "toomou",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "Past short form + と言っていました",
+    "en": "Someone said that … was/did",
+    "sec": [
+     "s16-2"
+    ],
+    "group": "toitte",
+    "lessons": [
+     "L8",
+     "L9"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "Verb/adjective clause + N",
+    "en": "Describing a noun with a clause",
+    "sec": [
+     "s15-1"
+    ],
+    "group": "nounmod",
+    "lessons": [
+     "L9",
+     "L15"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "もうV-ました・まだV-ていません",
+    "en": "already / not yet",
+    "sec": [
+     "s9-6"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "〜から、S",
+    "en": "because …, so …",
+    "sec": [
+     "s13-3"
+    ],
+    "group": "kara",
+    "lessons": [
+     "L6",
+     "L9"
+    ]
+   }
+  ]
+ },
+ "L10": {
+  "title": "冬休みの予定",
+  "en": "Winter Vacation Plans",
+  "points": [
+   {
+    "n": 1,
+    "label": "AのほうがBより 〜",
+    "en": "Comparing two things",
+    "sec": [
+     "s6-9"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Aの中でBがいちばん 〜",
+    "en": "Comparing three or more",
+    "sec": [
+     "s6-9"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "い-adj/な-adj/N + の",
+    "en": "the … one; N's one",
+    "sec": [
+     "s6-10",
+     "s15-4"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-るつもりです",
+    "en": "intend to",
+    "sec": [
+     "s11-1"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "い-adj 〜くなる; な-adj/N になる",
+    "en": "become",
+    "sec": [
+     "s6-6"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "どこかに・どこにも",
+    "en": "somewhere / nowhere",
+    "sec": [
+     "s5-3",
+     "s17-4"
+    ],
+    "group": "someno",
+    "lessons": [
+     "L8",
+     "L10"
+    ]
+   },
+   {
+    "n": 7,
+    "label": "Nで (means, transport)",
+    "en": "by, with (means)",
+    "sec": [
+     "s7-3",
+     "s7-1"
+    ],
+    "group": "particles",
+    "lessons": [
+     "L3",
+     "L10"
+    ]
+   }
+  ]
+ },
+ "L11": {
+  "title": "休みのあと",
+  "en": "After the Vacation",
+  "points": [
+   {
+    "n": 1,
+    "label": "V-たいです",
+    "en": "want to do",
+    "sec": [
+     "s5-6"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-たりV-たりする",
+    "en": "do things like A and B",
+    "sec": [
+     "s13-1"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-たことがある",
+    "en": "have done before",
+    "sec": [
+     "s11-5"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "N1やN2",
+    "en": "N1, N2 and so on",
+    "sec": [
+     "s2-2"
+    ]
+   }
+  ]
+ },
+ "L12": {
+  "title": "病気",
+  "en": "Feeling Ill",
+  "points": [
+   {
+    "n": 1,
+    "label": "〜んです",
+    "en": "explaining",
+    "sec": [
+     "s17-1"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "〜すぎる",
+    "en": "too much",
+    "sec": [
+     "s6-7"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-た/V-ないほうがいいです",
+    "en": "you had better (not)",
+    "sec": [
+     "s10-5"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "〜ので",
+    "en": "because (softer)",
+    "sec": [
+     "s13-3"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-なければいけません・V-なきゃいけません",
+    "en": "must",
+    "sec": [
+     "s10-4"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "〜でしょうか",
+    "en": "I wonder / polite question",
+    "sec": [
+     "s16-3",
+     "s10-2"
+    ],
+    "iro": "part",
+    "iro_has": "V-ても いいでしょうか",
+    "iro_adds": "でしょうか after any sentence"
+   }
+  ]
+ },
+ "L13": {
+  "title": "アルバイト探し",
+  "en": "Looking for a Part-time Job",
+  "points": [
+   {
+    "n": 1,
+    "label": "Potential verbs",
+    "en": "can do",
+    "sec": [
+     "s11-3",
+     "s8-3"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "〜し",
+    "en": "and what's more; giving reasons",
+    "sec": [
+     "s13-1",
+     "s13-3"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "〜そうです (looks)",
+    "en": "it looks like",
+    "sec": [
+     "s16-3"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-てみる",
+    "en": "try doing",
+    "sec": [
+     "s9-4"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "Nなら",
+    "en": "if it is N; as for N",
+    "sec": [
+     "s14-4"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "一週間に三回",
+    "en": "times per period",
+    "sec": [
+     "s5-2",
+     "s4-5"
+    ]
+   }
+  ]
+ },
+ "L14": {
+  "title": "バレンタインデー",
+  "en": "Valentine's Day",
+  "points": [
+   {
+    "n": 1,
+    "label": "Nがほしい",
+    "en": "want N",
+    "sec": [
+     "s5-6"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "〜かもしれません",
+    "en": "might",
+    "sec": [
+     "s16-3"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "あげる・くれる・もらう",
+    "en": "give / receive",
+    "sec": [
+     "s12-1"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-たらどうですか",
+    "en": "why don't you …?",
+    "sec": [
+     "s10-5"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 5,
+    "label": "Number + も; number + しか + negative",
+    "en": "as many as; only",
+    "sec": [
+     "s7-6",
+     "s4-5"
+    ],
+    "iro": "part",
+    "iro_has": "しか + negative",
+    "iro_adds": "も after a number (as many as)"
+   },
+   {
+    "n": 6,
+    "label": "Counters",
+    "en": "Common counters",
+    "sec": [
+     "s4-5"
+    ],
+    "extra": true,
+    "group": "counting",
+    "lessons": [
+     "L5",
+     "L7",
+     "L14"
+    ]
+   }
+  ]
+ },
+ "L15": {
+  "title": "長野旅行",
+  "en": "A Trip to Nagano",
+  "points": [
+   {
+    "n": 1,
+    "label": "Volitional form",
+    "en": "let's (casual); V-(よ)う",
+    "sec": [
+     "s8-3",
+     "s5-4",
+     "s8-2"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-(よ)うと思っています",
+    "en": "be thinking of doing",
+    "sec": [
+     "s11-1"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-ておく",
+    "en": "do in advance",
+    "sec": [
+     "s9-4"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 4,
+    "label": "Sentence + N",
+    "en": "Describing a noun with a sentence",
+    "sec": [
+     "s15-1"
+    ],
+    "group": "nounmod",
+    "lessons": [
+     "L9",
+     "L15"
+    ]
+   }
+  ]
+ },
+ "L16": {
+  "title": "忘れ物",
+  "en": "Lost and Found",
+  "points": [
+   {
+    "n": 1,
+    "label": "V-てあげる・V-てくれる・V-てもらう",
+    "en": "doing favours",
+    "sec": [
+     "s12-2"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-ていただけませんか",
+    "en": "Would you please …? (very polite)",
+    "sec": [
+     "s10-1",
+     "s12-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 3,
+    "label": "〜といい",
+    "en": "I hope …",
+    "sec": [
+     "s10-5"
+    ],
+    "iro": "part",
+    "iro_has": "V-ると いいですよ as advice",
+    "iro_adds": "the same form as a hope"
+   },
+   {
+    "n": 4,
+    "label": "〜時",
+    "en": "when",
+    "sec": [
+     "s13-5"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-てすみませんでした",
+    "en": "I'm sorry for doing",
+    "sec": [
+     "s13-3"
+    ],
+    "iro": "no"
+   }
+  ]
+ },
+ "L17": {
+  "title": "ぐちとうわさ話",
+  "en": "Grumble and Gossip",
+  "points": [
+   {
+    "n": 1,
+    "label": "〜そうです (hearsay)",
+    "en": "I hear that",
+    "sec": [
+     "s16-2"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "〜って",
+    "en": "casual quoting: they say",
+    "sec": [
+     "s16-2",
+     "s8-5"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "〜たら",
+    "en": "if / when",
+    "sec": [
+     "s14-1"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "V-なくてもいいです",
+    "en": "don't have to",
+    "sec": [
+     "s10-4"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 5,
+    "label": "〜みたいです",
+    "en": "look like; it seems",
+    "sec": [
+     "s16-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 6,
+    "label": "V-る前に・V-てから",
+    "en": "before / after doing",
+    "sec": [
+     "s13-5",
+     "s9-1"
+    ]
+   }
+  ]
+ },
+ "L18": {
+  "title": "ジョンさんのアルバイト",
+  "en": "John's Part-time Job",
+  "points": [
+   {
+    "n": 1,
+    "label": "Transitive / intransitive pairs",
+    "en": "Verb pairs (open / be opened)",
+    "sec": [
+     "s9-3"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "Intransitive V-ている",
+    "en": "state after a change (is open)",
+    "sec": [
+     "s9-3",
+     "s9-2"
+    ],
+    "group": "teiru",
+    "lessons": [
+     "L7",
+     "L18"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-てしまう",
+    "en": "finish completely; regret",
+    "sec": [
+     "s9-4"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "〜と",
+    "en": "whenever; if (automatic)",
+    "sec": [
+     "s14-2"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "V-ながら",
+    "en": "while doing",
+    "sec": [
+     "s13-5"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "V-ばよかったです",
+    "en": "I wish I had …",
+    "sec": [
+     "s14-3"
+    ],
+    "iro": "no"
+   }
+  ]
+ },
+ "L19": {
+  "title": "出迎え",
+  "en": "Meeting the Boss",
+  "points": [
+   {
+    "n": 1,
+    "label": "Honorific verbs",
+    "en": "Respectful verbs",
+    "sec": [
+     "s18-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 2,
+    "label": "お + V-ます stem + ください",
+    "en": "respectful advice / request",
+    "sec": [
+     "s18-3",
+     "s10-1"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 3,
+    "label": "V-てくれてありがとう",
+    "en": "Thank you for doing",
+    "sec": [
+     "s12-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 4,
+    "label": "V-てよかったです",
+    "en": "I'm glad that …",
+    "sec": [
+     "s13-3"
+    ],
+    "iro": "part",
+    "iro_has": "only after a potential (can) verb",
+    "iro_adds": "the pattern with any verb, also 〜なくて"
+   },
+   {
+    "n": 5,
+    "label": "〜はずです",
+    "en": "should be (expected)",
+    "sec": [
+     "s16-3"
+    ],
+    "iro": "no"
+   }
+  ]
+ },
+ "L20": {
+  "title": "メアリーさんの買い物",
+  "en": "Mary Goes Shopping",
+  "points": [
+   {
+    "n": 1,
+    "label": "Extra-modest expressions",
+    "en": "Very polite verbs for oneself: 申す, おる, ございます",
+    "sec": [
+     "s18-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 2,
+    "label": "Humble: お + V-ます stem + する",
+    "en": "I do it for you (humble)",
+    "sec": [
+     "s18-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 3,
+    "label": "V-ないで",
+    "en": "without doing",
+    "sec": [
+     "s9-5"
+    ]
+   },
+   {
+    "n": 4,
+    "label": "Question word 〜か; 〜かどうか",
+    "en": "questions inside sentences",
+    "sec": [
+     "s16-4"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "N1というN2",
+    "en": "an N2 called N1",
+    "sec": [
+     "s15-2"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "V-ます stem + やすい・にくい",
+    "en": "easy / hard to do",
+    "sec": [
+     "s6-7"
+    ]
+   }
+  ]
+ },
+ "L21": {
+  "title": "どろぼう",
+  "en": "Burglar",
+  "points": [
+   {
+    "n": 1,
+    "label": "Passive",
+    "en": "Passive sentences",
+    "sec": [
+     "s18-1",
+     "s8-3"
+    ]
+   },
+   {
+    "n": 2,
+    "label": "V-てある",
+    "en": "has been done (on purpose)",
+    "sec": [
+     "s9-3"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "〜間に",
+    "en": "while; during",
+    "sec": [
+     "s13-5"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 4,
+    "label": "い-adj 〜くする; な-adj/N にする",
+    "en": "make something …",
+    "sec": [
+     "s6-5"
+    ],
+    "iro": "part",
+    "iro_has": "adverb + verb, as in 短く 切る",
+    "iro_adds": "adverb + する (make it …)"
+   },
+   {
+    "n": 5,
+    "label": "V-てほしい",
+    "en": "want someone to do",
+    "sec": [
+     "s5-6"
+    ],
+    "iro": "no"
+   }
+  ]
+ },
+ "L22": {
+  "title": "日本の教育",
+  "en": "Education in Japan",
+  "points": [
+   {
+    "n": 1,
+    "label": "Causative",
+    "en": "make / let someone do",
+    "sec": [
+     "s18-2",
+     "s8-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 2,
+    "label": "Causative V-て + あげる・くれる・もらう",
+    "en": "let someone do (as a favour)",
+    "sec": [
+     "s18-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 3,
+    "label": "V-ます stem + なさい",
+    "en": "Do … (parent, teacher)",
+    "sec": [
+     "s10-3"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 4,
+    "label": "V-ば",
+    "en": "if",
+    "sec": [
+     "s14-3",
+     "s8-3"
+    ]
+   },
+   {
+    "n": 5,
+    "label": "〜のに",
+    "en": "even though",
+    "sec": [
+     "s13-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 6,
+    "label": "〜のように・〜のような",
+    "en": "like N",
+    "sec": [
+     "s16-3"
+    ],
+    "iro": "no"
+   }
+  ]
+ },
+ "L23": {
+  "title": "別れ",
+  "en": "Good-bye",
+  "points": [
+   {
+    "n": 1,
+    "label": "Causative-passive",
+    "en": "be made to do",
+    "sec": [
+     "s18-2"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 2,
+    "label": "V-ても",
+    "en": "even if",
+    "sec": [
+     "s14-5"
+    ]
+   },
+   {
+    "n": 3,
+    "label": "V-ることにする",
+    "en": "decide to",
+    "sec": [
+     "s11-1"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 4,
+    "label": "V-ることにしている",
+    "en": "make it a rule to",
+    "sec": [
+     "s11-1"
+    ],
+    "iro": "no"
+   },
+   {
+    "n": 5,
+    "label": "V-るまで",
+    "en": "until",
+    "sec": [
+     "s13-5",
+     "s7-5"
+    ]
+   },
+   {
+    "n": 6,
+    "label": "V-ます stem + 方",
+    "en": "how to do",
+    "sec": [
+     "s15-3"
+    ]
+   }
+  ]
+ }
+}

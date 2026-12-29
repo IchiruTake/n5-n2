@@ -1,0 +1,33 @@
+name: Release
+
+# git tag n5-n4-v1.0 && git push origin n5-n4-v1.0
+# Runs all tests first. Only if every one passes, it makes a draft release for the owner to publish.
+on:
+  push:
+    tags: ['n5-n4-v*']
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check
+    uses: ./.github/workflows/check.yml
+
+  draft:
+    name: Draft release
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Create a draft with the finished books
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        # one zip, because GitHub changes file names with spaces and SHA256SUMS would no longer fit
+        run: |
+          (cd release && zip -r ../n5-n4-books.zip .)
+          gh release create "$TAG" n5-n4-books.zip --draft --verify-tag --generate-notes --title "N5–N4 books ${TAG#n5-n4-v}"

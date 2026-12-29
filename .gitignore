@@ -99,7 +99,7 @@ ipython_config.py
 #   Similar to Pipfile.lock, it is generally recommended to include uv.lock in version control.
 #   This is especially recommended for binary packages to ensure reproducibility, and is more
 #   commonly ignored for libraries.
-# uv.lock
+uv.lock
 
 # poetry
 #   Similar to Pipfile.lock, it is generally recommended to include poetry.lock in version control.
@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# IDE
+.vscode/
+.idea/
+.cursor/
+.cursorrules
+.cursorignore
+
+# Private: signing key, passwords, textbooks. Never commit them
+secret/
+books/
+*.p12
+*.pfx
+
+# Book covers (the "cover/" rule above is for Python coverage reports)
+!n5_n4/assets/cover/
+
+# Working files of the build (the compiled romaji tools in wheel/ do belong in Git)
+n5_n4/build/
+n5_n4/vendor/**/*.c
+n5_n4/vendor/**/*.pyd

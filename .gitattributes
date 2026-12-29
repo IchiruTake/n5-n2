@@ -1,0 +1,5 @@
+# The same bytes on every computer: the checksums and signatures of release/ depend on it
+* text=auto eol=lf
+release/** -text
+*.csv -text
+*.whl binary

@@ -1,0 +1,35 @@
+name: Website
+
+# Publishes release/ on GitHub Pages. Only by hand: Actions > Website > Run workflow.
+# First set Settings > Pages > Source to "GitHub Actions".
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website
+  cancel-in-progress: false
+
+jobs:
+  check:
+    uses: ./.github/workflows/check.yml
+
+  publish:
+    needs: check
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.pages.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: release
+      - id: pages
+        uses: actions/deploy-pages@v5

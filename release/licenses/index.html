@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self' file:; img-src data: 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Licences: Japanese study books N5–N4</title>
+<style>:root{color-scheme:light dark}body{margin:0 auto;max-width:900px;padding:32px 20px 60px;background:light-dark(#F0EEE9,#1C1917);color:light-dark(#2B2421,#EEE8E2);font:16.5px/1.65 "Hiragino Sans","Noto Sans JP",system-ui,sans-serif}a{color:light-dark(#1E7479,#8FD8DB)}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%}th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid light-dark(#DDD6CC,#3A322D);overflow-wrap:anywhere}@media(max-width:640px){thead{display:none}tr,td{display:block}td{border:0;padding:3px 0}tr{padding:12px 0;border-bottom:1px solid light-dark(#DDD6CC,#3A322D)}}</style>
+</head>
+<body>
+<p><a href="../index.html">Start page</a></p>
+<h1>Licences</h1>
+<p>Different parts of this project have different licences.</p>
+<table>
+<thead>
+<tr>
+<th>Part</th>
+<th>Licence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Programs: <code>n5_n4/src/</code>, <code>tests/</code>, <code>docs/</code>, workflows, HTML, CSS and JavaScript of the templates</td>
+<td><a href="https://www.apache.org/licenses/LICENSE-2.0">Apache License 2.0</a>, see <code>LICENSE</code> in the repository</td>
+</tr>
+<tr>
+<td><code>kanakit</code> in <code>n5_n4/vendor/</code> and <code>wheel/</code>, three libraries joined and rewritten by us in Cython: <a href="https://github.com/polm/cutlet">cutlet</a> by Paul O'Leary McCann, <a href="https://github.com/ikegami-yukino/jaconv">jaconv</a> by Yukino Ikegami, <a href="https://github.com/studio-ousia/mojimoji">mojimoji</a> by Studio Ousia</td>
+<td>cutlet and jaconv: MIT License, mojimoji: Apache License 2.0. The texts are in <code>n5_n4/vendor/kanakit/licenses/</code>. The tests in <code>tests/vendor/</code> that come from these projects have the same licences</td>
+</tr>
+<tr>
+<td>Books and their material, as far as they are our own: texts, examples, tables, covers, icons, HTML and PDF editions, <code>n5_n4/knowledge/</code></td>
+<td><a href="CC-BY-NC-ND-4.0.txt">CC BY-NC-ND 4.0</a></td>
+</tr>
+<tr>
+<td>Fonts: Zen Kaku Gothic New, Zen Maru Gothic, Shippori Mincho</td>
+<td><a href="OFL-1.1.txt">SIL Open Font License 1.1</a></td>
+</tr>
+<tr>
+<td>Works of other people inside the books</td>
+<td>Their own terms, see below</td>
+</tr>
+</tbody>
+</table>
+<p>Copyright 2026 Pham Hoang Minh (Ichiru Take).</p>
+<h2>What you may do with the books</h2>
+<ul>
+<li><strong>You may</strong> read, print, copy and share them for free, also in a class, if you keep them unchanged and name the author and the sources.</li>
+<li><strong>You may not</strong> sell them, or publish a changed or translated version.</li>
+</ul>
+<p>Credit line: <em>Irodori &amp; Genki N5–N4 Grammar and Vocabulary, Pham Hoang Minh (Ichiru Take), CC BY-NC-ND 4.0. Based on "Irodori: Japanese for Life in Japan", The Japan Foundation.</em></p>
+<h2>Works of other people</h2>
+<p>We cannot give you rights to these. Our licence does not cover them.</p>
+<table>
+<thead>
+<tr>
+<th>Work</th>
+<th>Used for</th>
+<th>Terms</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><em>Irodori: Japanese for Life in Japan</em>, The Japan Foundation Japanese-Language Institute, Urawa</td>
+<td>Order of topics, word lists, lesson numbers</td>
+<td><a href="https://www.irodori.jpf.go.jp/en/privacy.html">Site terms</a>: materials made from it must be free and name the source</td>
+</tr>
+<tr>
+<td><a href="https://kanjivg.tagaini.net">KanjiVG</a>, Ulrich Apel</td>
+<td>Stroke order (<code>strokes.json</code>)</td>
+<td><a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. This data stays under CC BY-SA 3.0, so you may change and share it. We shortened and rounded it</td>
+</tr>
+<tr>
+<td><a href="https://kanjialive.com">Kanji alive</a>, Harumi Hibino Lory and Arno Bosse</td>
+<td>Meanings, radicals (<code>kanji.json</code>, <code>radicals.json</code>)</td>
+<td><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Pictures simplified and resized</td>
+</tr>
+<tr>
+<td><a href="https://github.com/gabor-kovacs/the-kanji-map">the-kanji-map</a> and <a href="https://jisho.org">jisho.org</a></td>
+<td>Kanji readings (<code>kanji_readings.json</code>)</td>
+<td>Terms of these projects</td>
+</tr>
+<tr>
+<td><a href="https://www.kanshudo.com">Kanshudo</a> and <a href="https://iknow.jp">iKnow!</a></td>
+<td>Usefulness levels (<code>usefulness.json</code>, <code>coverage.json</code>, <code>next_words.tsv</code>, Unit 31)</td>
+<td><strong>Personal study only.</strong> Ask the owners before you publish this data</td>
+</tr>
+<tr>
+<td><em>Genki</em>, The Japan Times Publishing</td>
+<td>Lesson numbers, names of grammar points, word index</td>
+<td>All rights reserved</td>
+</tr>
+<tr>
+<td><em>Basic Kanji 320</em>, Meguro Language Center</td>
+<td>Choice and order of the kanji, example words</td>
+<td>All rights reserved</td>
+</tr>
+</tbody>
+</table>
+<p>The last page of each book has the full references.</p>
+</body>
+</html>

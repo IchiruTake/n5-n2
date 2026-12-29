@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com 'self' file:; img-src data: 'self' file:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Free Japanese study books: JLPT N5–N4</title>
+<meta name="description" content="Free Grammar and Vocabulary books for JLPT N5–N4, with furigana, romaji and English for all Japanese.">
+<style>
+/* fallback when Google Fonts cannot be reached (src/common/fonts.py) */
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:400;font-display:swap;src:url(html/fonts/zen-kaku-gothic-new-400.woff2) format('woff2');unicode-range:U+20-E9,U+2013-203A,U+2190-2212,U+2260-2463,U+25C6-2605,U+3001-30FC,U+4E00-4EBA,U+4ECA-5200,U+5203-624B,U+6253-6C34,U+6C38-7573,U+75B2-793A,U+793C-7FFB,U+8003-8272,U+82B1-8FB2,U+8FBA-95A2,U+962A-9F3B,U+FF01-FF5C}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(html/fonts/zen-kaku-gothic-new-500.woff2) format('woff2');unicode-range:U+20-E9,U+2013-203A,U+2190-2212,U+2260-2463,U+25C6-2605,U+3001-30FC,U+4E00-4EBA,U+4ECA-5200,U+5203-624B,U+6253-6C34,U+6C38-7573,U+75B2-793A,U+793C-7FFB,U+8003-8272,U+82B1-8FB2,U+8FBA-95A2,U+962A-9F3B,U+FF01-FF5C}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(html/fonts/zen-kaku-gothic-new-700.woff2) format('woff2');unicode-range:U+20-E9,U+2013-203A,U+2190-2212,U+2260-2463,U+25C6-2605,U+3001-30FC,U+4E00-4EBA,U+4ECA-5200,U+5203-624B,U+6253-6C34,U+6C38-7573,U+75B2-793A,U+793C-7FFB,U+8003-8272,U+82B1-8FB2,U+8FBA-95A2,U+962A-9F3B,U+FF01-FF5C}
+@font-face{font-family:'Zen Maru Gothic';font-weight:700;font-display:swap;src:url(html/fonts/zen-maru-gothic-700.woff2) format('woff2');unicode-range:U+20-E9,U+2013-203A,U+2190-2212,U+2260-2463,U+25C6-2605,U+3001-30FC,U+4E00-4EBA,U+4ECA-5200,U+5203-624B,U+6253-6C34,U+6C38-7573,U+75B2-793A,U+793C-7FFB,U+8003-8272,U+82B1-8FB2,U+8FBA-95A2,U+962A-9F3B,U+FF01-FF5C}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F0EEE9,#1C1917);--panel:light-dark(#FBFAF7,#25201D);--ink:light-dark(#2B2421,#EEE8E2);--mute:light-dark(#6E625B,#B3A79F);--line:light-dark(#DDD6CC,#3A322D);--aq:light-dark(#1E7479,#8FD8DB);--btn:light-dark(#1E7479,#8FD8DB);--on:light-dark(#fff,#14292B)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:clamp(28px,6vw,64px) 20px 48px}
+h1,h2{font-family:"Zen Maru Gothic","Zen Kaku Gothic New",sans-serif;line-height:1.25;margin:0}
+h1{font-size:clamp(30px,5vw,46px)}h2{font-size:24px}
+.lead{max-width:62ch;color:var(--mute);font-size:18px;margin:14px 0 36px}
+.books{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px}
+.book{display:grid;grid-template-columns:150px 1fr;gap:20px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}
+.book img{width:150px;height:auto;border-radius:6px;display:block}
+.book p{margin:8px 0 14px}
+a{color:var(--aq)}
+.read{display:inline-block;background:var(--btn);color:var(--on);text-decoration:none;font-weight:700;border-radius:9px;padding:9px 18px}
+.read:hover{filter:brightness(1.1)}a:focus-visible{outline:3px solid var(--aq);outline-offset:3px}
+.pdf{display:block;margin-top:12px}
+section{margin-top:44px;max-width:72ch}section h2{margin-bottom:8px}
+code{overflow-wrap:anywhere;font-size:14px}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:15px}
+@media(max-width:480px){.book{grid-template-columns:96px 1fr;gap:14px;padding:14px}.book img{width:96px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Japanese for JLPT N5–N4</h1>
+<p class="lead">Two free books that belong together. All Japanese has furigana, romaji and an English translation. Read them here, or print the PDF.</p>
+<div class="books">
+<article class="book">
+<img src="covers/grammar.jpg" width="150" height="212" alt="Cover of the Grammar book">
+<div><h2>Grammar</h2>
+<p>21 units and 108 sections, from the first sentence to polite speech, with a dialogue in each unit.</p>
+<a class="read" href="html/Grammar%20N5-N4.html">Read Grammar</a>
+<a class="pdf" href="pdf/Grammar%20N5-N4.pdf">PDF, 180 pages (6 MB)</a></div>
+</article>
+<article class="book">
+<img src="covers/vocabulary.jpg" width="150" height="212" alt="Cover of the Vocabulary book">
+<div><h2>Vocabulary</h2>
+<p>1,820 core words by topic, each with an example sentence, and 320 kanji with stroke order.</p>
+<a class="read" href="html/Vocabulary%20N5-N4.html">Read Vocabulary</a>
+<a class="pdf" href="pdf/Vocabulary%20N5-N4.pdf">PDF, 339 pages (17 MB)</a></div>
+</article>
+</div>
+<section>
+<h2>Where to start</h2>
+<p>Open the Grammar book and read its foreword. It explains how to study and how many hours you need. The book remembers where you stopped reading.</p>
+</section>
+<section>
+<h2>Is my PDF the original?</h2>
+<p>Every PDF is signed. The fingerprint (SHA-256) of the <a href="signing-certificate.cer">certificate</a> must be:</p>
+<p><code>07:90:A6:91:2D:77:5A:BB:55:56:78:8A:91:3B:F3:1B:F0:D6:37:E3:E7:30:E2:E6:71:3C:30:D0:28:77:BE:C0</code></p>
+<p>For long-term storage there are PDF/A copies: <a href="pdf/Grammar%20N5-N4%20(PDF-A).pdf">Grammar</a>, <a href="pdf/Vocabulary%20N5-N4%20(PDF-A).pdf">Vocabulary</a>. The <a href="SHA256SUMS">checksums</a> cover all files.</p>
+</section>
+<footer>Free to read and share without changes, not for sale: <a href="licenses/index.html">licence and sources</a>. The books were made with the help of programs and AI. They are not official, and they can contain mistakes.</footer>
+</main>
+</body>
+</html>

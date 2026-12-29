@@ -1,0 +1,149 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  private-files:
+    name: No private files in Git
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Look for textbooks, keys and passwords
+        run: |
+          bad=$(git ls-files | grep -iE '^(books|secret)/|\.(p12|pfx|key)$|password.*\.txt$' || true)
+          bad="$bad$(git grep -lE -e '-----BEGIN [A-Z ]*PRIVATE KEY-----' -- ':!.github' || true)"
+          if [ -n "$bad" ]; then echo "::error::These files must not be in Git: $bad"; exit 1; fi
+
+  tests:
+    name: Tests (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: pip install --group dev --find-links wheel
+      - name: Get the original cutlet and jaconv to compare with
+        run: pip install --no-deps --target n5_n4/build/originals cutlet==0.5.2 jaconv==0.5.0
+      - name: kanakit (romaji tools)
+        run: pytest tests/vendor
+      - name: Our own scripts, the published files and the documents
+        run: pytest tests/scripts
+
+  wheels:
+    name: Wheels match their source (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: 1
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: pip install --group wheels
+      - name: Build all wheels again and compare every byte
+        run: python n5_n4/vendor/build_wheels.py --check
+
+  build:
+    name: Books match their source
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: 1
+    defaults:
+      run:
+        working-directory: n5_n4
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - run: python -m pip install --upgrade "pip>=25.1"
+      - run: pip install --group release --find-links wheel
+        working-directory: .
+      - name: Build the Grammar page
+        run: |
+          python src/grammar/build.py
+          python src/grammar/web/fill.py
+          python src/grammar/web/upgrade.py
+      - name: Build the Vocabulary page
+        run: python src/vocabulary/build.py
+      - name: Build the start page
+        run: python src/common/site.py
+      - name: Compare with the files in Git
+        shell: bash
+        run: |
+          if ! git diff --stat --exit-code -- ..; then
+            echo "::error::The built files differ from the files in Git. Build the books, run finish.py and commit the result."; exit 1
+          fi
+
+  pdfa:
+    name: PDF/A-2b (veraPDF)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      VERAPDF: 1.28.2
+      VERAPDF_SHA256: 687d4d8bcfec48c9f7e931cf78ed061f1eeccfba55d4cdc000ba9b4d8aa46ce6
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+      - name: Download veraPDF
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/verapdf.jar" "https://repo1.maven.org/maven2/org/verapdf/apps/greenfield-apps/$VERAPDF/greenfield-apps-$VERAPDF.jar"
+          echo "$VERAPDF_SHA256  $RUNNER_TEMP/verapdf.jar" | sha256sum -c
+      - name: Validate
+        run: |
+          for book in Grammar Vocabulary; do
+            java -Xmx3g -cp "$RUNNER_TEMP/verapdf.jar" org.verapdf.apps.GreenfieldCliWrapper -f 2b --format xml "release/pdf/$book N5-N4 (PDF-A).pdf" > report.xml 2> /dev/null || true
+            if grep -q 'isCompliant="true"' report.xml; then echo "$book: compliant"
+            else grep -E '<rule |<errorMessage>' report.xml || true; echo "::error::$book is not PDF/A-2b"; exit 1; fi
+          done
+
+  # One result for all jobs. Make this one required: Settings > Rules > Rulesets > Require status checks > "All tests passed"
+  passed:
+    name: All tests passed
+    needs: [private-files, tests, wheels, build, pdfa]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Look at the result of every job
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        run: |
+          echo "$RESULTS" | jq -r 'to_entries[] | "\(.value.result)  \(.key)"'
+          echo "$RESULTS" | jq -e 'all(.[]; .result == "success")' > /dev/null || { echo "::error::Not all tests passed"; exit 1; }
